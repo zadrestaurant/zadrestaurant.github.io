@@ -106,8 +106,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pill[aria-selected="true"]{background:var(--cream);color:var(--maroon);border-color:transparent;font-weight:600}
 
 /* ---------- sections ---------- */
-main{max-width:1180px;margin:0 auto;padding:8px 0 10px}
-.sec{padding:18px 0 6px}
+main{max-width:1180px;margin:0 auto;padding:8px 0 10px;scroll-margin-top:122px}
+.sec{padding:18px 0 6px;scroll-margin-top:122px}
 .sec[hidden]{display:none}
 .sec-head{display:flex;align-items:baseline;gap:12px;padding:0 16px 12px}
 .sec-head h3{font-family:var(--display);font-weight:400;font-size:22px;color:#FFF6EA;letter-spacing:.01em}
@@ -392,8 +392,10 @@ function select(id, scroll) {
   [...pills.children].forEach(b => b.setAttribute('aria-selected', String(b.dataset.id === id)));
   secEls.forEach(s => { s.hidden = (id !== 'all' && s.id !== id); });
   if (scroll) {
-    const y = document.querySelector('.pills').getBoundingClientRect().bottom + window.scrollY + 6;
-    window.scrollTo({ top: y, behavior: 'smooth' });
+    const anchor = id === 'all' ? document.querySelector('main') : document.getElementById(id);
+    const off = document.querySelector('.topbar').offsetHeight + document.querySelector('.pills').offsetHeight + 12;
+    const y = anchor.getBoundingClientRect().top + window.scrollY - off;
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
 }
 pills.addEventListener('click', e => {
