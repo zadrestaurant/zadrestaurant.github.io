@@ -459,9 +459,13 @@ document.getElementById('close').addEventListener('click', closeSheet);
 bg.addEventListener('click', closeSheet);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
 
-/* deep link */
-const h = location.hash.replace('#', '');
-if (h && (h === 'all' || SECTIONS.some(s => s.id === h))) select(h, false);
+/* deep link + back/forward */
+function fromHash() {
+  const h = location.hash.replace('#', '');
+  if (h === 'all' || SECTIONS.some(s => s.id === h)) select(h, false);
+}
+fromHash();
+window.addEventListener('hashchange', fromHash);
 </script>
 </body>
 </html>
