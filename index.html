@@ -61,10 +61,13 @@
     border-bottom:1px solid var(--line);
   }
   .bar{display:flex;align-items:center;gap:18px;height:68px}
-  .brand{display:flex;align-items:center;gap:11px}
-  .brand img{width:38px;height:38px;border-radius:9px;border:1px solid rgba(228,185,130,.45)}
-  .brand .word{font-family:var(--display);font-size:19px;letter-spacing:.16em;color:var(--gold-soft)}
-  .brand .word small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-top:1px}
+  .brand{display:flex;align-items:center;text-decoration:none}
+  .brand .lockup{display:block;padding:2px 0}
+  .brand .mark{display:block;font-family:var(--display);font-size:23px;line-height:1;letter-spacing:.24em;color:var(--gold-soft)}
+  .brand .rule{display:block;height:1px;margin:7px 0 6px;background:linear-gradient(90deg,rgba(228,185,130,.9),rgba(228,185,130,.18))}
+  .brand .tag{display:block;font-family:var(--body);font-size:8.5px;font-weight:500;line-height:1;letter-spacing:.42em;text-transform:uppercase;color:rgba(240,214,174,.72)}
+  .brand:hover .mark{color:#fff6e6}
+  .brand:hover .tag{color:rgba(240,214,174,.9)}
   nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:14px;letter-spacing:.02em}
   nav a{color:var(--muted);transition:color .2s}
   nav a:hover{color:var(--cream)}
@@ -137,6 +140,19 @@
   .shopfront{margin:34px 0 0;position:relative;overflow:hidden;border:1px solid var(--line)}
   .shopfront img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
   .shopfront figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);
+    background:linear-gradient(to top,rgba(33,5,6,.9),rgba(33,5,6,0));
+  }
+  /* ---------- terrace ---------- */
+  .terrace{background:var(--maroon-950);border-bottom:1px solid var(--line)}
+  .terrace-grid{display:grid;grid-template-columns:1fr minmax(0,.64fr);gap:clamp(28px,5vw,60px);align-items:center}
+  .terrace-copy h2{font-size:clamp(28px,6vw,42px);letter-spacing:.03em;margin-top:12px;color:var(--cream)}
+  .terrace-copy p{color:var(--muted);margin:14px 0 0;max-width:46ch}
+  .terrace-copy .btn{margin-top:26px}
+  .terrace-media{margin:0;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--maroon-800)}
+  .terrace-media video{display:block;width:100%;aspect-ratio:3/4;max-height:560px;object-fit:cover;object-position:center 45%}
+  .terrace-media figcaption{
     position:absolute;left:0;right:0;bottom:0;padding:26px 16px 14px;
     font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);
     background:linear-gradient(to top,rgba(33,5,6,.9),rgba(33,5,6,0));
@@ -242,6 +258,8 @@
     .gallery img{aspect-ratio:1/1}
     .gallery figure:first-child img{aspect-ratio:4/5}
     .info,.menu-grid{grid-template-columns:1fr}
+    .terrace-grid{grid-template-columns:1fr;gap:28px}
+    .terrace-media video{aspect-ratio:4/5;max-height:none}
     .map{min-height:220px}
     .menu-grid{gap:0}
     .facts .grid{grid-template-columns:1fr}
@@ -265,7 +283,9 @@
     .bar{gap:10px}
     .brand{flex-shrink:0}
     nav{gap:10px}
-    .brand .word small{display:none}
+    .brand .mark{font-size:19px;letter-spacing:.18em}
+    .brand .tag{font-size:7px;letter-spacing:.34em}
+    .brand .rule{margin:5px 0 4px}
     .langbtn{padding:5px 6px;font-size:10.5px}
     .foot-right{text-align:left}
   }
@@ -275,9 +295,12 @@
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="ZAD Restaurant">
-      <img src="assets/logo.jpg" alt="ZAD Restaurant logo">
-      <span class="word">ZAD<small>Restaurant · Pécs</small></span>
+    <a class="brand" href="#top" aria-label="ZAD Restaurant, Grill House, Pécs">
+      <span class="lockup">
+        <span class="mark">ZAD</span>
+        <span class="rule" aria-hidden="true"></span>
+        <span class="tag">Grill House</span>
+      </span>
     </a>
     <nav>
       <a href="#etlap"><span data-hu="Étlap" data-en="Menu">Étlap</span></a>
@@ -294,8 +317,8 @@
 <main id="top">
   <section class="hero" style="padding:0">
     <div class="bg">
-      <video id="heroVid" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-chicken-grill-poster.jpg" aria-hidden="true">
-        <source src="assets/hero-chicken-grill.mp4" type="video/mp4">
+      <video id="heroVid" class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/hero-rotisserie-poster.jpg" aria-hidden="true">
+        <source src="assets/hero-rotisserie.mp4" type="video/mp4">
       </video>
     </div>
     <script>
@@ -304,7 +327,7 @@
         if(!v) return;
         if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.parentNode.removeChild(v); return; }
         if(window.matchMedia('(max-width:600px)').matches){
-          var s=v.querySelector('source'); if(s){ s.src='assets/hero-chicken-grill-540.mp4'; v.load(); v.play().catch(function(){}); }
+          var s=v.querySelector('source'); if(s){ s.src='assets/hero-rotisserie-540.mp4'; v.load(); v.play().catch(function(){}); }
         }
       })();
     </script>
@@ -339,7 +362,7 @@
       </div>
       <div class="gallery">
         <figure>
-          <img loading="lazy" decoding="async" src="assets/grill.jpg" alt="Rotisserie chickens in the grill oven">
+          <img loading="lazy" decoding="async" src="assets/rotisserie-rack.jpg" alt="Whole chickens turning on the rotisserie spit in our grill oven" width="1000" height="1250">
           <figcaption><span data-hu="Nyárson sült csirke" data-en="Rotisserie chicken">Nyárson sült csirke</span></figcaption>
         </figure>
         <figure>
@@ -608,6 +631,25 @@
     </div>
   </section>
 
+  <section id="terasz" class="terrace">
+    <div class="wrap">
+      <div class="terrace-grid">
+        <div class="terrace-copy">
+          <div class="eyebrow"><span data-hu="A terasz" data-en="The terrace">A terasz</span></div>
+          <h2><span data-hu="Kint, a sétálóutcán" data-en="Outside, on the pedestrian street">Kint, a sétálóutcán</span></h2>
+          <p><span data-hu="Néhány asztal közvetlenül a Király utcán: füzérvilágítás, melegítő a hűvösebb estékre, és bentről átszűrődik a grill fénye. Késői vacsorához, beszélgetéshez." data-en="A few tables right on Király utca: festoon lights, a heater for the cooler evenings, and the glow of the grill from inside. For a late dinner or a drink with friends.">Néhány asztal közvetlenül a Király utcán: füzérvilágítás, melegítő a hűvösebb estékre, és bentről átszűrődik a grill fénye. Késői vacsorához, beszélgetéshez.</span></p>
+          <a class="btn btn-ghost" href="#foglalas"><span data-hu="Asztalfoglalás" data-en="Book a table">Asztalfoglalás</span></a>
+        </div>
+        <figure class="terrace-media">
+          <video id="terraceVid" class="terrace-video" muted loop playsinline preload="none" poster="assets/terrace-poster.jpg" aria-hidden="true">
+            <source data-src="assets/terrace.mp4" type="video/mp4">
+          </video>
+          <figcaption><span data-hu="Esti fények a teraszon" data-en="Evening lights on the terrace">Esti fények a teraszon</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <section id="kapcsolat">
     <div class="wrap">
       <div class="sec-head">
@@ -770,6 +812,30 @@
     if(note) lines.push((en?'Note: ':'Megjegyzés: ')+note);
     window.open('https://wa.me/36705988088?text='+encodeURIComponent(lines.join('\n')),'_blank');
   });
+})();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('terraceVid');
+  if(!v) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var src=v.querySelector('source[data-src]');
+  if(!src) return;
+  var started=false;
+  function start(){
+    if(started) return;
+    started=true;
+    src.src=src.getAttribute('data-src');
+    v.load();
+    var pr=v.play();
+    if(pr&&pr.catch) pr.catch(function(){});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ start(); io.disconnect(); } });
+    },{rootMargin:'300px'});
+    io.observe(v);
+  } else { window.addEventListener('load', start); }
 })();
 </script>
 </body>
