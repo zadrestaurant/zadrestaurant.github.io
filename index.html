@@ -219,6 +219,8 @@
   .btn-row{display:flex;flex-wrap:wrap;gap:10px}
   .btn-wa{text-transform:none;letter-spacing:.02em}
   @media (max-width:860px){ nav .btn-wa{display:none} }
+  .wa-short{display:none}
+  @media (max-width:860px){ .wa-long{display:none} .wa-short{display:inline} nav .btn-gold{white-space:nowrap} }
   .hours{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px}
   .hours td{padding:8px 0;border-bottom:1px dotted rgba(228,185,130,.16)}
   .hours tr:last-child td{border-bottom:0}
@@ -284,7 +286,7 @@
       <a href="#kapcsolat" class="nav-hide"><span data-hu="Kapcsolat" data-en="Contact">Kapcsolat</span></a>
       <div class="lang "><button class="langbtn" type="button" data-lang="hu">HU</button><button class="langbtn" type="button" data-lang="en">EN</button></div>
       <a class="btn btn-ghost btn-wa" href="https://wolt.com/hu/hun/pecs/restaurant/zad-restaurant" target="_blank" rel="noopener"><span data-hu="Wolt" data-en="Wolt">Wolt</span></a>
-      <a class="btn btn-gold js-order" href="https://wa.me/36705988088?text=Szia%21%20Rendelni%20szeretn%C3%A9k%20a%20ZAD%20Restaurantb%C3%B3l.%0AT%C3%A9telek%3A%20%0ASz%C3%A1ll%C3%ADt%C3%A1si%20c%C3%ADm%3A%20%0ATelefonsz%C3%A1m%3A%20" target="_blank" rel="noopener"><span data-hu="Rendelés WhatsAppon" data-en="Order on WhatsApp">Rendelés WhatsAppon</span></a>
+      <a class="btn btn-gold js-order" href="https://wa.me/36705988088?text=Szia%21%20Rendelni%20szeretn%C3%A9k%20a%20ZAD%20Restaurantb%C3%B3l.%0AT%C3%A9telek%3A%20%0ASz%C3%A1ll%C3%ADt%C3%A1si%20c%C3%ADm%3A%20%0ATelefonsz%C3%A1m%3A%20" target="_blank" rel="noopener"><span class="wa-long" data-hu="Rendelés WhatsAppon" data-en="Order on WhatsApp">Rendelés WhatsAppon</span><span class="wa-short" data-hu="Rendelés" data-en="Order">Rendelés</span></a>
     </nav>
   </div>
 </header>
