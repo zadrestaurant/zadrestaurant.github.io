@@ -64,13 +64,13 @@
   .brand{display:flex;align-items:center;gap:13px;text-decoration:none}
   .brand img{height:42px;width:auto;flex:none;display:block}
   .brand .lockup{display:block;padding:2px 0}
-  .brand .mark{display:block;font-family:var(--display);font-size:23px;line-height:1;letter-spacing:.24em;color:var(--gold-soft)}
+  .brand .mark{display:block;font-family:var(--display);font-size:23px;line-height:1;letter-spacing:.24em;color:var(--gold-soft);white-space:nowrap}
   .brand .rule{display:block;height:1px;margin:7px 0 6px;background:linear-gradient(90deg,rgba(228,185,130,.9),rgba(228,185,130,.18))}
-  .brand .tag{display:block;font-family:var(--body);font-size:8.5px;font-weight:500;line-height:1;letter-spacing:.42em;text-transform:uppercase;color:rgba(240,214,174,.72)}
+  .brand .tag{display:block;font-family:var(--body);font-size:8.5px;font-weight:500;line-height:1;letter-spacing:.42em;text-transform:uppercase;color:rgba(240,214,174,.72);white-space:nowrap}
   .brand:hover .mark{color:#fff6e6}
   .brand:hover .tag{color:rgba(240,214,174,.9)}
   nav{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:14px;letter-spacing:.02em}
-  nav a{color:var(--muted);transition:color .2s}
+  nav a{color:var(--muted);transition:color .2s;white-space:nowrap}
   nav a:hover{color:var(--cream)}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -290,6 +290,13 @@
     .brand .rule{margin:5px 0 4px}
     .langbtn{padding:5px 6px;font-size:10.5px}
     .foot-right{text-align:left}
+  }
+  @media (min-width:861px) and (max-width:1040px){
+    .brand{gap:10px}
+    .brand img{height:36px}
+    .brand .mark{font-size:20px;letter-spacing:.18em}
+    .brand .tag{font-size:7.5px;letter-spacing:.32em}
+    nav{gap:16px;font-size:12.5px}
   }
   @media (max-width:560px){
     .brand{gap:7px}
