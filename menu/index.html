@@ -567,7 +567,9 @@ function chosenOpts() {
   const sel = document.getElementById('shDrink');
   if (sel && sel.value) {
     const parts = sel.value.split('|');
-    out.push({ hu: parts[0], en: parts[1] || parts[0], price: parts[3] });
+    out.push({ hu: parts[0] + (parts[2] ? ' ' + parts[2] : ''),
+               en: (parts[1] || parts[0]) + (parts[2] ? ' ' + parts[2] : ''),
+               price: parts[3] });
   }
   document.querySelectorAll('#shOpts input[type=checkbox]:checked').forEach(function (cb) {
     out.push({ hu: cb.dataset.hu + (cb.dataset.label ? ' ' + cb.dataset.label : ''),
