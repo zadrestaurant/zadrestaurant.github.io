@@ -210,6 +210,11 @@ footer{margin-top:24px;border-top:1px solid rgba(228,185,130,.2);background:rgba
 .sheet .opt-row input{width:16px;height:16px;accent-color:#4A0E10;flex:none}
 .sheet .opt-row .op{margin-left:auto;color:var(--muted);font-size:11.5px;white-space:nowrap}
 .sheet .opt-total{font-size:12.5px;font-weight:600;color:var(--wine)}
+.sheet .qty{display:flex;align-items:center;gap:12px}
+.sheet .qty button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(74,14,16,.3);
+  background:#fff;color:var(--wine);font-size:18px;line-height:1;display:grid;place-items:center}
+.sheet .qty button:active{background:rgba(74,14,16,.08)}
+.sheet .qty #shQty{min-width:26px;text-align:center;font-size:15px;font-weight:600;color:var(--wine)}
 
 .sheet .no-alg{font-size:12px;color:var(--muted);font-style:italic}
 .sheet .buy{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
@@ -467,7 +472,12 @@ slide(0);
 
 /* meal options: drink, fries, sauces */
 const FOOD_SECS = ['grill-csirke','szenes-grill','burgerek','shawarma-gyros','hawashi','vegetarianus'];
-let curSec = null, curItem = null;
+let curSec = null, curItem = null, qty = 1;
+function lang() {
+  try { var s = localStorage.getItem('zad-lang'); if (s) return s === 'en' ? 'en' : 'hu'; } catch (e) {}
+  return (navigator.language || 'hu').toLowerCase().indexOf('en') === 0 ? 'en' : 'hu';
+}
+function L(hu, en) { return lang() === 'en' ? en : hu; }
 function numFt(v) { return parseInt(String(v).replace(/[^0-9]/g, ''), 10) || 0; }
 function fmtFt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Ft'; }
 function optSec(id) { return SECTIONS.filter(function (s) { return s.id === id; })[0]; }
@@ -479,20 +489,33 @@ function renderOpts(sec, it) {
   if (FOOD_SECS.indexOf(sec.id) < 0) { box.hidden = true; return; }
   box.hidden = false;
 
+  qty = 1;
+  const qg = el('div', 'opt-group');
+  qg.appendChild(el('h6', null, L('Mennyiség', 'Quantity')));
+  const qw = el('div', 'qty');
+  const minus = el('button'); minus.type = 'button'; minus.textContent = '\u2212'; minus.setAttribute('aria-label', L('Kevesebb', 'Less'));
+  const qn = el('span'); qn.id = 'shQty'; qn.textContent = '1';
+  const plus = el('button'); plus.type = 'button'; plus.textContent = '+'; plus.setAttribute('aria-label', L('Több', 'More'));
+  minus.addEventListener('click', function () { if (qty > 1) { qty--; qn.textContent = String(qty); updateOrder(); } });
+  plus.addEventListener('click', function () { if (qty < 99) { qty++; qn.textContent = String(qty); updateOrder(); } });
+  qw.appendChild(minus); qw.appendChild(qn); qw.appendChild(plus);
+  qg.appendChild(qw);
+  box.appendChild(qg);
+
   const drinks = optSec('uditok');
   if (drinks) {
     const g = el('div', 'opt-group');
-    g.appendChild(el('h6', null, 'Ital · Drink'));
+    g.appendChild(el('h6', null, L('Ital', 'Drink')));
     const sel = el('select');
     sel.id = 'shDrink';
-    const none = el('option', null, '— Nincs ital · No drink');
+    const none = el('option', null, L('— Nincs ital', '— No drink'));
     none.value = '';
     sel.appendChild(none);
     drinks.items.forEach(function (d) {
       d.p.forEach(function (pr) {
         const o = el('option');
-        o.value = d.hu + (pr.l ? ' ' + pr.l : '') + '|' + pr.v;
-        o.textContent = d.hu + (pr.l ? ' ' + pr.l : '') + ' — ' + pr.v;
+        o.value = d.hu + '|' + (d.en || d.hu) + '|' + (pr.l || '') + '|' + pr.v;
+        o.textContent = (lang() === 'en' ? (d.en || d.hu) : d.hu) + (pr.l ? ' ' + pr.l : '') + ' — ' + pr.v;
         sel.appendChild(o);
       });
     });
@@ -506,14 +529,14 @@ function renderOpts(sec, it) {
     const fries = sides.items.filter(function (x) { return /burgonya/i.test(x.hu); })[0];
     if (fries) {
       const g = el('div', 'opt-group');
-      g.appendChild(el('h6', null, 'Köret · Side'));
+      g.appendChild(el('h6', null, L('Köret', 'Side')));
       g.appendChild(optRow('fries', fries, true));
       box.appendChild(g);
     }
     const sauces = sides.items.filter(isSauce);
     if (sauces.length) {
       const g = el('div', 'opt-group');
-      g.appendChild(el('h6', null, 'Szószok · Sauces'));
+      g.appendChild(el('h6', null, L('Szószok', 'Sauces')));
       sauces.forEach(function (s) { g.appendChild(optRow('sauce', s, false)); });
       box.appendChild(g);
     }
@@ -535,7 +558,7 @@ function optRow(kind, it, single) {
   cb.dataset.label = it.p[0].l || '';
   cb.addEventListener('change', updateOrder);
   lab.appendChild(cb);
-  lab.appendChild(el('span', null, esc(it.hu + (it.p[0].l ? ' ' + it.p[0].l : ''))));
+  lab.appendChild(el('span', null, esc((lang() === 'en' ? (it.en || it.hu) : it.hu) + (it.p[0].l ? ' ' + it.p[0].l : ''))));
   lab.appendChild(el('span', 'op', '+' + it.p[0].v));
   return lab;
 }
@@ -544,7 +567,7 @@ function chosenOpts() {
   const sel = document.getElementById('shDrink');
   if (sel && sel.value) {
     const parts = sel.value.split('|');
-    out.push({ hu: parts[0], en: parts[0], price: parts[1] });
+    out.push({ hu: parts[0], en: parts[1] || parts[0], price: parts[3] });
   }
   document.querySelectorAll('#shOpts input[type=checkbox]:checked').forEach(function (cb) {
     out.push({ hu: cb.dataset.hu + (cb.dataset.label ? ' ' + cb.dataset.label : ''),
@@ -557,28 +580,28 @@ function updateOrder() {
   if (!curItem) return;
   const it = curItem;
   const opts = chosenOpts();
-  const enVisitor = (navigator.language || 'hu').toLowerCase().indexOf('en') === 0;
-  const name = enVisitor ? (it.en || it.hu) : it.hu;
+  const en = lang() === 'en';
+  const name = en ? (it.en || it.hu) : it.hu;
   const plain = it.p.map(function (x) { return x.v; }).join(' / ');
   const base = numFt(it.p[0].v);
   let extra = 0;
   opts.forEach(function (o) { extra += numFt(o.price); });
-  const total = base + extra;
-  let msg = (enVisitor
-    ? "Hi! I'd like to order: " + name + ' (' + plain + ').'
-    : 'Szia! Rendelni szeretnék: ' + name + ' (' + plain + ').');
+  const total = (base + extra) * qty;
+  const qs = qty > 1 ? qty + ' \u00d7 ' : '';
+  let msg = (en ? "Hi! I'd like to order:" : 'Szia! Rendelni szeretnék:');
+  msg += '\n' + qs + name + ' (' + plain + ')';
   if (opts.length) {
     msg += '\n' + opts.map(function (o) {
-      return '+ ' + (enVisitor ? o.en : o.hu) + ' (' + o.price + ')';
+      return '+ ' + qs + (en ? o.en : o.hu) + ' (' + fmtFt(numFt(o.price) * qty) + ')';
     }).join('\n');
-    msg += (enVisitor ? '\nTotal: ' : '\nÖsszesen: ') + fmtFt(total);
   }
-  msg += (enVisitor ? '\nDelivery address: \nPhone: ' : '\nSzállítási cím: \nTelefonszám: ');
+  if (qty > 1 || opts.length) msg += '\n' + (en ? 'Total: ' : 'Összesen: ') + fmtFt(total);
+  msg += (en ? '\nDelivery address: \nPhone: ' : '\nSzállítási cím: \nTelefonszám: ');
   document.getElementById('shWa').href = 'https://wa.me/36705988088?text=' + encodeURIComponent(msg);
   const tot = document.getElementById('shTotal');
   if (tot) {
-    tot.textContent = opts.length
-      ? (enVisitor ? 'Total: ' + fmtFt(total) : 'Összesen: ' + fmtFt(total))
+    tot.textContent = (qty > 1 || opts.length)
+      ? (en ? 'Total: ' + fmtFt(total) : 'Összesen: ' + fmtFt(total))
       : '';
   }
 }
@@ -628,7 +651,9 @@ window.addEventListener('hashchange', fromHash);
 <script>
 (function(){
   var MSG={hu:'Szia! Rendelni szeretnék a ZAD Restaurantból.\nTételek: \nSzállítási cím: \nTelefonszám: ',en:"Hi! I'd like to order from ZAD Restaurant.\nItems: \nDelivery address: \nPhone: "};
-  var en=(navigator.language||'hu').toLowerCase().indexOf('en')===0;
+  var en=false;
+  try { var s=localStorage.getItem('zad-lang'); if (s) en=(s==='en'); else en=(navigator.language||'hu').toLowerCase().indexOf('en')===0; }
+  catch(e){ en=(navigator.language||'hu').toLowerCase().indexOf('en')===0; }
   var t=MSG[en?'en':'hu'];
   document.querySelectorAll('.js-order').forEach(function(a){
     a.setAttribute('href','https://wa.me/36705988088?text='+encodeURIComponent(t));
