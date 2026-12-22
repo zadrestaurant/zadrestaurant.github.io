@@ -116,6 +116,8 @@
     color:rgba(247,239,227,.86);font-weight:300;
   }
   .hero .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+  .hero .cta.cta-stack{flex-direction:column;align-items:center;gap:12px}
+  .hero .cta.cta-stack .btn{min-width:min(300px,78vw);justify-content:center}
   /* ---------- facts strip ---------- */
   .facts{border-block:1px solid var(--line);background:var(--maroon-800)}
   .facts .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line)}
@@ -356,9 +358,9 @@
       <h1>ZAD Restaurant</h1>
       <div class="sub">Grill House &amp; More · Pécs</div>
       <p class="lead"><span data-hu="Faszénen grillezett húsok, nyárson sült csirke és arab shawarma a Király utcán." data-en="Charcoal-grilled meats, rotisserie chicken and Arabic shawarma on Király utca.">Faszénen grillezett húsok, nyárson sült csirke és arab shawarma a Király utcán.</span></p>
-      <div class="cta">
-        <a class="btn btn-gold" href="#etlap"><span data-hu="Étlap" data-en="Menu">Étlap</span></a>
-        <a class="btn btn-ghost js-order" href="https://wa.me/36705988088?text=Szia%21%20Rendelni%20szeretn%C3%A9k%20a%20ZAD%20Restaurantb%C3%B3l.%0AT%C3%A9telek%3A%20%0ASz%C3%A1ll%C3%ADt%C3%A1si%20c%C3%ADm%3A%20%0ATelefonsz%C3%A1m%3A%20" target="_blank" rel="noopener"><span data-hu="Rendelés WhatsAppon" data-en="Order on WhatsApp">Rendelés WhatsAppon</span></a>
+      <div class="cta cta-stack">
+        <a class="btn btn-gold" href="menu/"><span data-hu="Teljes étlap megtekintése" data-en="View full menu">Teljes étlap megtekintése</span></a>
+        <a class="btn btn-ghost js-order" href="https://wa.me/36705988088?text=Szia%21%20Rendelni%20szeretn%C3%A9k%20a%20ZAD%20Restaurantb%C3%B3l.%0AT%C3%A9telek%3A%20%0ASz%C3%A1ll%C3%ADt%C3%A1si%20c%C3%ADm%3A%20%0ATelefonsz%C3%A1m%3A%20" target="_blank" rel="noopener"><span data-hu="Rendelés" data-en="Order">Rendelés</span></a>
       </div>
     </div>
   </section>
@@ -417,34 +419,7 @@
               <div class="row"><span class="name" data-hu="Egész grill csirke" data-en="Whole grilled chicken">Egész grill csirke</span><span class="alt">Egész grill csirke</span><span class="alg">3, 6, 7, 10</span><span class="dots"></span><span class="amt">7 990 Ft</span></div>
               <div class="desc" data-hu="Egész csirke a nyárson, választható meleg körettel (rizs vagy sült burgonya) és hideg körettel (coleslaw vagy friss zöldség)." data-en="Whole chicken from the spit, with your choice of hot side (rice or fries) and cold side (coleslaw or fresh vegetables).">Egész csirke a nyárson, választható meleg körettel (rizs vagy sült burgonya) és hideg körettel (coleslaw vagy friss zöldség).</div>
             </div>
-          </div>
-
-          <div class="msec">
-            <h3><span data-hu="Szenes grill" data-en="Charcoal grill">Szenes grill</span></h3>
-            <div class="item">
-              <div class="row"><span class="name" data-hu="Shis Tawook menü" data-en="Shis Tawook menu">Shis Tawook menü</span><span class="alt">Shis Tawook menü</span><span class="alg">1, 9, 10</span><span class="dots"></span><span class="amt">4 290 Ft</span></div>
-              <div class="desc" data-hu="Fűszeres, szenes grillen sült csirkekockák kaliforniai paprikával, paradicsommal, egyiptomi rizzsel vagy arab kenyérrel, ZAD szósszal." data-en="Charcoal-grilled marinated chicken skewers with bell peppers and tomatoes, served with Egyptian rice or Arabic bread and ZAD sauce.">Fűszeres, szenes grillen sült csirkekockák kaliforniai paprikával, paradicsommal, egyiptomi rizzsel vagy arab kenyérrel, ZAD szósszal.</div>
-            </div>
-            <div class="item">
-              <div class="row"><span class="name" data-hu="ZAD vegyes grilltál" data-en="ZAD mixed grill box">ZAD vegyes grilltál</span><span class="alt">ZAD vegyes grilltál</span><span class="alg">7, 9, 10</span><span class="dots"></span><span class="amt">6 990 Ft</span></div>
-              <div class="desc" data-hu="Grillezett sajt, csirkemell, bélszín, sült burgonya, rizs és friss, ropogós zöldségek." data-en="Grilled cheese, chicken breast, beef tenderloin, french fries, rice and fresh crunchy vegetables.">Grillezett sajt, csirkemell, bélszín, sült burgonya, rizs és friss, ropogós zöldségek.</div>
-            </div>
-          </div>
-
-          <div class="msec">
-            <h3><span data-hu="Burgerek" data-en="Burgers">Burgerek</span></h3>
-            <div class="note" data-hu="Minden burger menü sült burgonyával és szósszal kerül felszolgálásra." data-en="All burger menus are served with french fries and sauce.">Minden burger menü sült burgonyával és szósszal kerül felszolgálásra.</div>
-            <div class="item">
-              <div class="row"><span class="name" data-hu="ZAD speciális burger menü" data-en="ZAD signature burger menu">ZAD speciális burger menü</span><span class="alt">ZAD speciális burger menü</span><span class="alg">1, 7</span><span class="dots"></span><span class="amt">4 890 Ft</span></div>
-              <div class="desc" data-hu="Dupla marhahúspogácsa, cheddar sajt, paradicsom, karamellizált hagyma, ananász, ZAD szósz, sült burgonyával és tripla mártogatóssal." data-en="Double beef patty, cheddar cheese, tomato, caramelized onions, pineapple, ZAD sauce, french fries and triple dip.">Dupla marhahúspogácsa, cheddar sajt, paradicsom, karamellizált hagyma, ananász, ZAD szósz, sült burgonyával és tripla mártogatóssal.</div>
-            </div>
-            <div class="item">
-              <div class="row"><span class="name" data-hu="Smash burger menü" data-en="Smash burger menu">Smash burger menü</span><span class="alt">Smash burger menü</span><span class="alg">1, 7</span><span class="dots"></span><span class="amt">4 290 Ft</span></div>
-              <div class="desc" data-hu="Lapított marhahúspogácsa, cheddar sajt, hagyma, saláta, paradicsom, sült burgonya és választható szósz." data-en="Smashed beef patty, cheddar cheese, onions, lettuce, tomato, french fries and one dip on choice.">Lapított marhahúspogácsa, cheddar sajt, hagyma, saláta, paradicsom, sült burgonya és választható szósz.</div>
-            </div>
-          </div>
-
-          <div class="msec">
+          </div><div class="msec">
             <h3><span data-hu="Shawarma &amp;amp; gyros" data-en="Shawarma &amp;amp; gyros">Shawarma &amp; gyros</span></h3>
             <div class="item">
               <div class="row"><span class="name" data-hu="Arab shawarma" data-en="Arabic shawarma">Arab shawarma</span><span class="alt">Arab shawarma</span><span class="alg">1, 7, 10</span><span class="dots"></span><span class="amt">2 790 Ft</span></div>
@@ -458,20 +433,34 @@
               <div class="row"><span class="name" data-hu="Shawarma tál menü" data-en="Shawarma platter menu">Shawarma tál menü</span><span class="alt">Shawarma tál menü</span><span class="alg">7, 10</span><span class="dots"></span><span class="amt">3 290 Ft</span></div>
               <div class="desc" data-hu="Gyros hús, friss zöldségekkel, rizzsel és szósszal." data-en="Gyros meat served with fresh vegetables, rice and sauce.">Gyros hús, friss zöldségekkel, rizzsel és szósszal.</div>
             </div>
-          </div>
-
-          <div class="msec">
+          </div><div class="msec">
             <h3><span data-hu="Hawashi" data-en="Hawashi">Hawashi</span></h3>
             <div class="item">
               <div class="row"><span class="name" data-hu="Egyiptomi töltött arab kenyér" data-en="Egyptian hawashi">Egyiptomi töltött arab kenyér</span><span class="alt">Egyiptomi töltött arab kenyér</span><span class="alg">1</span><span class="dots"></span><span class="amt">3 290 Ft</span></div>
               <div class="desc" data-hu="Fűszeres marha darált hússal töltött, ropogósra sütött arab kenyér, hagymával, paprikával és egyiptomi fűszerekkel." data-en="Traditional Egyptian Arabic bread, stuffed with minced beef, onions, peppers and aromatic spices, grilled crispy.">Fűszeres marha darált hússal töltött, ropogósra sütött arab kenyér, hagymával, paprikával és egyiptomi fűszerekkel.</div>
             </div>
-          </div>
-
-        </div>
-
-        <div>
-          <div class="msec">
+          </div><div class="msec">
+            <h3><span data-hu="Szenes grill" data-en="Charcoal grill">Szenes grill</span></h3>
+            <div class="item">
+              <div class="row"><span class="name" data-hu="Shis Tawook menü" data-en="Shis Tawook menu">Shis Tawook menü</span><span class="alt">Shis Tawook menü</span><span class="alg">1, 9, 10</span><span class="dots"></span><span class="amt">4 290 Ft</span></div>
+              <div class="desc" data-hu="Fűszeres, szenes grillen sült csirkekockák kaliforniai paprikával, paradicsommal, egyiptomi rizzsel vagy arab kenyérrel, ZAD szósszal." data-en="Charcoal-grilled marinated chicken skewers with bell peppers and tomatoes, served with Egyptian rice or Arabic bread and ZAD sauce.">Fűszeres, szenes grillen sült csirkekockák kaliforniai paprikával, paradicsommal, egyiptomi rizzsel vagy arab kenyérrel, ZAD szósszal.</div>
+            </div>
+            <div class="item">
+              <div class="row"><span class="name" data-hu="ZAD vegyes grilltál" data-en="ZAD mixed grill box">ZAD vegyes grilltál</span><span class="alt">ZAD vegyes grilltál</span><span class="alg">7, 9, 10</span><span class="dots"></span><span class="amt">6 990 Ft</span></div>
+              <div class="desc" data-hu="Grillezett sajt, csirkemell, bélszín, sült burgonya, rizs és friss, ropogós zöldségek." data-en="Grilled cheese, chicken breast, beef tenderloin, french fries, rice and fresh crunchy vegetables.">Grillezett sajt, csirkemell, bélszín, sült burgonya, rizs és friss, ropogós zöldségek.</div>
+            </div>
+          </div><div class="msec">
+            <h3><span data-hu="Burgerek" data-en="Burgers">Burgerek</span></h3>
+            <div class="note" data-hu="Minden burger menü sült burgonyával és szósszal kerül felszolgálásra." data-en="All burger menus are served with french fries and sauce.">Minden burger menü sült burgonyával és szósszal kerül felszolgálásra.</div>
+            <div class="item">
+              <div class="row"><span class="name" data-hu="ZAD speciális burger menü" data-en="ZAD signature burger menu">ZAD speciális burger menü</span><span class="alt">ZAD speciális burger menü</span><span class="alg">1, 7</span><span class="dots"></span><span class="amt">4 890 Ft</span></div>
+              <div class="desc" data-hu="Dupla marhahúspogácsa, cheddar sajt, paradicsom, karamellizált hagyma, ananász, ZAD szósz, sült burgonyával és tripla mártogatóssal." data-en="Double beef patty, cheddar cheese, tomato, caramelized onions, pineapple, ZAD sauce, french fries and triple dip.">Dupla marhahúspogácsa, cheddar sajt, paradicsom, karamellizált hagyma, ananász, ZAD szósz, sült burgonyával és tripla mártogatóssal.</div>
+            </div>
+            <div class="item">
+              <div class="row"><span class="name" data-hu="Smash burger menü" data-en="Smash burger menu">Smash burger menü</span><span class="alt">Smash burger menü</span><span class="alg">1, 7</span><span class="dots"></span><span class="amt">4 290 Ft</span></div>
+              <div class="desc" data-hu="Lapított marhahúspogácsa, cheddar sajt, hagyma, saláta, paradicsom, sült burgonya és választható szósz." data-en="Smashed beef patty, cheddar cheese, onions, lettuce, tomato, french fries and one dip on choice.">Lapított marhahúspogácsa, cheddar sajt, hagyma, saláta, paradicsom, sült burgonya és választható szósz.</div>
+            </div>
+          </div><div class="msec">
             <h3><span data-hu="Vegetáriánus ételek" data-en="Vegetarian options">Vegetáriánus ételek</span></h3>
             <div class="item">
               <div class="row"><span class="name" data-hu="Vegetáriánus arab tál" data-en="Vegetarian Arabic bowl">Vegetáriánus arab tál</span><span class="alt">Vegetáriánus arab tál</span><span class="alg">1, 7, 10</span><span class="dots"></span><span class="amt">3 490 Ft</span></div>
@@ -481,9 +470,7 @@
               <div class="row"><span class="name" data-hu="Falafel arab kenyérben" data-en="Falafel in Arabic bread">Falafel arab kenyérben</span><span class="alt">Falafel arab kenyérben</span><span class="alg">1, 7</span><span class="dots"></span><span class="amt">2 990 Ft</span></div>
               <div class="desc" data-hu="Falafel arab kenyérben, paradicsom, uborka, sült burgonyával és joghurtos-fokhagymás szósszal." data-en="Falafel wrapped in Arabic bread with tomato, cucumber, french fries and yogurt-garlic sauce.">Falafel arab kenyérben, paradicsom, uborka, sült burgonyával és joghurtos-fokhagymás szósszal.</div>
             </div>
-          </div>
-
-          <div class="msec">
+          </div><div class="msec">
             <h3><span data-hu="Desszertek" data-en="Desserts">Desszertek</span></h3>
             <div class="item">
               <div class="row"><span class="name" data-hu="Tiramisu" data-en="Tiramisu">Tiramisu</span><span class="alg">1, 7</span><span class="dots"></span><span class="amt">1 790 Ft</span></div>
@@ -497,9 +484,7 @@
             <div class="item">
               <div class="row"><span class="name" data-hu="Epres sajttorta" data-en="Strawberry cheesecake">Epres sajttorta</span><span class="alt">Epres sajttorta</span><span class="alg">1, 3, 7</span><span class="dots"></span><span class="amt">1 990 Ft</span></div>
             </div>
-          </div>
-
-          <div class="msec">
+          </div><div class="msec">
             <h3><span data-hu="Forró italok" data-en="Hot drinks">Forró italok</span></h3>
             <div class="item">
               <div class="row"><span class="name" data-hu="Arab tea" data-en="Arabic tea">Arab tea</span><span class="alt">Arab tea</span><span class="dots"></span><span class="amt">990 Ft</span></div>
@@ -529,9 +514,7 @@
               <div class="row"><span class="name" data-hu="Növényi tej" data-en="Alternative milk">Növényi tej</span><span class="alt">Növényi tej</span><span class="dots"></span><span class="amt">200 Ft / dl</span></div>
               <div class="desc" data-hu="Extra lehetőség a forró italokhoz." data-en="Extra option for hot drinks.">Extra lehetőség a forró italokhoz.</div>
             </div>
-          </div>
-
-          <div class="msec">
+          </div><div class="msec">
             <h3><span data-hu="Üdítők" data-en="Soft drinks">Üdítők</span></h3>
             <div class="item">
               <div class="row"><span class="name" data-hu="Szénsavas üdítők — 0,33 l dobozos" data-en="Soft drinks — 0.33 l canned">Szénsavas üdítők — 0,33 l dobozos</span><span class="alt">Szénsavas üdítők — 0,33 l dobozos</span><span class="dots"></span><span class="amt">790 Ft</span></div>
