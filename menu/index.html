@@ -393,7 +393,7 @@ SECTIONS.forEach(sec => {
       c.appendChild(media);
     }
     const top = el('div', 'card-top');
-    top.appendChild(el('span', 'cat', esc(sec.hu)));
+    top.appendChild(el('span', 'cat', esc(lang() === 'en' ? sec.en : sec.hu)));
     if (it.a && it.a.length) {
       const al = el('span', 'alg-min');
       it.a.forEach(n => al.appendChild(el('i', null, n)));
@@ -414,7 +414,7 @@ SECTIONS.forEach(sec => {
   s.appendChild(track);
   menu.appendChild(s);
 
-  const p = el('button', 'pill', esc(sec.hu));
+  const p = el('button', 'pill', esc(lang() === 'en' ? sec.en : sec.hu));
   p.setAttribute('role', 'tab'); p.dataset.id = sec.id; p.setAttribute('aria-selected', 'false');
   pills.appendChild(p);
 });
