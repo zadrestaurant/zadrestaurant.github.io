@@ -516,7 +516,7 @@ function L(hu, en) { return lang() === 'en' ? en : hu; }
 
 const UI = {
   hu: {
-    order: 'Rendelés', cart: 'Kosár', items: 'tétel', add: 'Kosárba', added: 'A kosárba került.',
+    order: 'Rendelés', cart: 'Kosár', items: 'tétel', item: 'tétel', add: 'Kosárba', added: 'A kosárba került.',
     size: 'Kiszerelés', qty: 'Mennyiség', drink: 'Ital', noDrink: '— Nincs ital',
     side: 'Köret', sauces: 'Szószok', call: 'Hívás',
     empty: 'A kosár üres.', emptyHint: 'Válassz az étlapról, a tételek ide kerülnek.',
@@ -536,7 +536,7 @@ const UI = {
     mDelivery: 'Kiszállítás', mPickup: 'Elvitel a helyszínen', summary: 'Rendelés összegzése'
   },
   en: {
-    order: 'Order', cart: 'Cart', items: 'items', add: 'Add to cart', added: 'Added to cart.',
+    order: 'Order', cart: 'Cart', items: 'items', item: 'item', add: 'Add to cart', added: 'Added to cart.',
     size: 'Size', qty: 'Quantity', drink: 'Drink', noDrink: '— No drink',
     side: 'Side', sauces: 'Sauces', call: 'Call',
     empty: 'Your cart is empty.', emptyHint: 'Pick something from the menu and the items show up here.',
@@ -968,7 +968,8 @@ function renderCart() {
   const host = document.getElementById('cartLines');
   const totRow = document.getElementById('cartTotalRow');
   const acts = document.getElementById('cartActs');
-  document.getElementById('cartCount').textContent = cartCount() ? cartCount() + ' ' + T('items') : '';
+  const cn = cartCount();
+  document.getElementById('cartCount').textContent = cn ? cn + ' ' + (cn === 1 ? T('item') : T('items')) : '';
   if (!cart.length) {
     host.innerHTML = '<div class="cart-empty"><b>' + esc(T('empty')) + '</b><span>' + esc(T('emptyHint')) + '</span></div>';
     totRow.hidden = true; acts.hidden = true;
