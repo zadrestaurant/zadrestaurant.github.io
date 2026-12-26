@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZAD Restaurant — Rendelés · Order</title>
+<meta name="description" content="Rendelj a ZAD Restaurantból, Pécs, Király utca 17. Order from ZAD Restaurant, Pécs.">
+<meta name="theme-color" content="#2B0708">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZAD">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --ink:#210506; --maroon:#2B0708; --wine:#4A0E10;
+  --gold:#E4B982; --gold-l:#F0D6AE; --cream:#F7EFE3; --paper:#FFFCF7;
+  --muted:#8A6A4E; --body:#5B3A2E; --line:rgba(228,185,130,.22);
+  --display:'Marcellus',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --bar:88px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);color:var(--cream);background:var(--maroon);
+  background-image:radial-gradient(120% 55% at 50% 0%,#4A0E10 0%,#2B0708 45%,#210506 100%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased;
+  min-height:100dvh;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom));
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:rgba(33,5,6,.94);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hd-in{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:56px}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;padding:2px}
+.brand img{width:34px;height:34px;border-radius:10px;border:1px solid rgba(228,185,130,.5)}
+.brand b{font-family:var(--display);font-weight:400;font-size:14px;letter-spacing:.2em;color:var(--gold-l);display:block;line-height:1.1}
+.brand small{display:block;font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:3px;opacity:.85}
+.hd-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.lang{height:38px;min-width:46px;padding:0 10px;border-radius:999px;border:1px solid rgba(228,185,130,.42);
+  font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--gold-l)}
+.lang:active{background:rgba(228,185,130,.16)}
+.cart-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(228,185,130,.42);
+  display:grid;place-items:center;color:var(--gold-l)}
+.cart-btn:active{background:rgba(228,185,130,.16)}
+.cart-btn svg{width:19px;height:19px}
+.badge{position:absolute;top:-2px;right:-2px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+  background:var(--gold);color:#2B0708;font-size:11px;font-weight:700;display:grid;place-items:center;
+  border:2px solid #2B0708}
+
+/* categories */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid rgba(228,185,130,.34);border-radius:999px;padding:8px 14px;
+  font-size:12.5px;font-weight:500;color:var(--gold-l);white-space:nowrap;min-height:36px}
+.cat[aria-selected="true"]{background:var(--cream);color:var(--maroon);border-color:transparent;font-weight:600}
+
+/* generic */
+.wrap{padding:0 14px}
+.intro{padding:16px 14px 4px}
+.kicker{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;color:#FFF6EA;margin:6px 0 6px}
+.lead{font-size:12.5px;line-height:1.6;color:rgba(247,239,227,.72)}
+
+/* menu section */
+.sec{margin-top:22px;scroll-margin-top:118px}
+.sec-head{display:flex;align-items:baseline;gap:10px;padding:0 14px;margin-bottom:4px}
+.sec-head h2{font-family:var(--display);font-weight:400;font-size:20px;color:#FFF6EA}
+.sec-head .cnt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:auto}
+.sec-note{padding:0 14px 8px;font-size:11px;line-height:1.5;color:rgba(247,239,227,.55)}
+.list{display:flex;flex-direction:column}
+
+.it{display:flex;gap:11px;padding:12px 14px;border-top:1px solid rgba(228,185,130,.1);align-items:flex-start}
+.it:first-child{border-top:0}
+.thumb{width:74px;height:74px;flex:none;border-radius:12px;object-fit:cover;background:#3B0A0C;border:1px solid rgba(228,185,130,.18)}
+.thumb.ph{display:grid;place-items:center;color:rgba(228,185,130,.35);font-size:12px;letter-spacing:.14em;font-family:var(--display)}
+.it-body{flex:1;min-width:0}
+.it-top{display:flex;align-items:flex-start;gap:8px}
+.it h3{font-size:14.5px;font-weight:600;line-height:1.3;color:#FFF6EA;flex:1;min-width:0}
+.alg{display:flex;gap:3px;flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:104px}
+.alg i{font-style:normal;font-size:9.5px;font-weight:600;line-height:1;color:var(--gold);
+  border:1px solid rgba(228,185,130,.35);border-radius:5px;padding:3px 4px;min-width:15px;text-align:center}
+.desc{font-size:11.5px;line-height:1.5;color:rgba(247,239,227,.6);margin-top:4px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.it-foot{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+.price{font-size:14px;font-weight:600;color:var(--gold-l);white-space:nowrap}
+.price small{font-weight:400;font-size:10.5px;color:var(--muted);margin-right:5px}
+.ctl{display:inline-flex;margin-left:auto;align-items:center}
+.add{margin-left:auto;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2B0708;
+  display:grid;place-items:center;flex:none}
+.add svg{width:18px;height:18px}
+.add:active{transform:scale(.95)}
+.stepper{margin-left:auto;display:flex;align-items:center;gap:2px;border:1px solid rgba(228,185,130,.45);
+  border-radius:999px;padding:2px;flex:none}
+.stepper button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--gold-l)}
+.stepper button:active{background:rgba(228,185,130,.18)}
+.stepper svg{width:15px;height:15px}
+.stepper span{min-width:20px;text-align:center;font-size:13.5px;font-weight:600}
+.var{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.varrow{display:flex;align-items:center;gap:8px}
+.varrow .price{font-size:13px}
+
+/* allergen legend */
+.algkey{margin:26px 14px 0;border-top:1px solid var(--line);padding-top:16px}
+.algkey h2{font-family:var(--display);font-weight:400;font-size:17px;color:#FFF6EA;margin-bottom:8px}
+.algkey ol{list-style:none;display:grid;grid-template-columns:1fr;gap:5px}
+.algkey li{display:flex;gap:8px;font-size:11.5px;color:rgba(247,239,227,.66);line-height:1.4}
+.algkey li b{color:var(--gold);font-weight:600;min-width:14px}
+.legal{margin:22px 14px 26px;font-size:10.5px;line-height:1.6;color:rgba(247,239,227,.42)}
+.legal a{color:var(--gold)}
+
+/* cart / checkout */
+.view{padding-bottom:12px}
+.vhd{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid rgba(228,185,130,.35);display:grid;place-items:center;color:var(--gold-l);flex:none}
+.back svg{width:17px;height:17px}
+.vhd h1{font-size:21px;margin:0}
+.vhd .sub{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.cline{display:flex;gap:11px;align-items:flex-start;padding:13px 14px;border-top:1px solid rgba(228,185,130,.1)}
+.cline-body{flex:1;min-width:0}
+.cline h3{font-size:13.5px;font-weight:600;line-height:1.3;color:#FFF6EA}
+.cline .meta{font-size:11px;color:var(--muted);margin-top:2px}
+.cline .lt{font-size:13px;font-weight:600;color:var(--gold-l);white-space:nowrap;padding-top:2px}
+.rm{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:rgba(247,239,227,.45);flex:none}
+.rm:active{background:rgba(228,185,130,.14);color:var(--gold-l)}
+.rm svg{width:15px;height:15px}
+.empty{padding:40px 20px;text-align:center;color:rgba(247,239,227,.6);font-size:13px;line-height:1.7}
+.empty .big{font-family:var(--display);font-size:19px;color:#FFF6EA;display:block;margin-bottom:6px}
+.totals{margin:8px 14px 0;border-top:1px solid var(--line);padding-top:12px}
+.trow{display:flex;justify-content:space-between;font-size:13px;color:rgba(247,239,227,.72);padding:4px 0}
+.trow.big{font-size:17px;font-weight:600;color:#FFF6EA;padding-top:9px;margin-top:5px;border-top:1px solid rgba(228,185,130,.14)}
+.trow.big span:last-child{color:var(--gold-l)}
+.note{font-size:10.5px;line-height:1.6;color:rgba(247,239,227,.45);margin:10px 14px 0}
+
+/* form */
+.form{padding:4px 14px 0}
+.field{margin-top:14px}
+.field label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.field input,.field textarea{width:100%;background:rgba(255,252,247,.06);border:1px solid rgba(228,185,130,.3);
+  border-radius:12px;padding:13px 14px;font-size:16px;color:var(--cream);outline:none}
+.field input::placeholder,.field textarea::placeholder{color:rgba(247,239,227,.32)}
+.field input:focus,.field textarea:focus{border-color:var(--gold);background:rgba(255,252,247,.1)}
+.field textarea{min-height:76px;resize:vertical;line-height:1.5}
+.field .err{display:none;font-size:11px;color:#F0A08E;margin-top:5px}
+.field.bad input,.field.bad textarea{border-color:#C2543F}
+.field.bad .err{display:block}
+.seg{display:flex;gap:8px;margin-top:6px}
+.seg button{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(228,185,130,.3);
+  font-size:13px;font-weight:500;color:var(--gold-l)}
+.seg button[aria-pressed="true"]{background:var(--cream);color:var(--maroon);border-color:transparent;font-weight:600}
+.sum{margin:18px 14px 0;border:1px solid rgba(228,185,130,.2);border-radius:14px;background:rgba(255,252,247,.04);padding:12px 13px}
+.sum h2{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.sum .sline{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:rgba(247,239,227,.8);padding:3px 0}
+.sum .sline span:first-child{min-width:0}
+.sum .sline span:last-child{white-space:nowrap;color:var(--gold-l)}
+.sum .stotal{display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:#FFF6EA;
+  border-top:1px solid rgba(228,185,130,.16);margin-top:8px;padding-top:9px}
+
+/* bottom bar */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:45;
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,rgba(21,3,4,.98) 0%,rgba(21,3,4,.92) 70%,rgba(21,3,4,0) 100%)}
+.bbtn{width:100%;min-height:52px;border-radius:14px;background:var(--gold);color:#2B0708;
+  display:flex;align-items:center;gap:10px;padding:0 16px;font-size:14.5px;font-weight:600}
+.bbtn:active{transform:scale(.995);background:var(--gold-l)}
+.bbtn .n{background:rgba(43,7,8,.14);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12.5px;padding:0 7px}
+.bbtn .t{margin-left:auto;font-variant-numeric:tabular-nums}
+.bbtn svg{width:18px;height:18px}
+.bbtn.wa{background:#25D366;color:#062b13}
+.bbtn.wa:active{background:#1fbd5a}
+.bbtn[disabled]{opacity:.45;pointer-events:none}
+
+/* install */
+.instlink{color:var(--gold);font-size:11.5px;letter-spacing:.04em;text-decoration:underline;text-underline-offset:3px;min-height:34px}
+.ios-tip{display:flex;gap:10px;align-items:flex-start;margin:12px 14px 0;padding:11px 12px;border-radius:12px;
+  background:rgba(228,185,130,.1);border:1px solid rgba(228,185,130,.28);font-size:11.5px;line-height:1.55;color:rgba(247,239,227,.8)}
+.ios-tip b{color:var(--gold-l);font-weight:600}
+.ios-tip button{margin-left:auto;color:var(--gold);font-size:11px;flex:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="hd-in">
+    <a class="brand" href="/app/" aria-label="ZAD Restaurant">
+      <img src="/assets/logo-512.png" alt="">
+      <span><b>ZAD</b><small>Grill House &amp; More</small></span>
+    </a>
+    <div class="hd-acts">
+      <button class="lang" id="langBtn" aria-label="Nyelv / Language">EN</button>
+      <button class="cart-btn" id="cartBtn" aria-label="Kosár">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1.6 1.6 0 0 1-1.6 1.8H6.4a1.6 1.6 0 0 1-1.6-1.8z"/><path d="M9 7V5.8A3 3 0 0 1 12 3a3 3 0 0 1 3 2.8V7"/></svg>
+        <span class="badge" id="badge" hidden>0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="cats" id="cats" aria-label="Kategóriák"></nav>
+</header>
+
+<main id="main">
+  <!-- MENU -->
+  <section id="v-menu">
+    <div class="intro">
+      <div class="kicker">Pécs · Király utca 17.</div>
+      <h1 id="h-menu">Rendelés</h1>
+      <p class="lead" id="lead-menu"></p>
+    </div>
+    <div id="iosTip"></div>
+    <div id="menuList"></div>
+    <div class="algkey">
+      <h2 id="h-alg">Allergének</h2>
+      <ol id="algList"></ol>
+    </div>
+    <p class="legal" id="legal"></p>
+    <p class="legal" style="margin-top:-8px"><button id="installBtn" class="instlink"></button></p>
+  </section>
+
+  <!-- CART -->
+  <section id="v-cart" class="view" hidden>
+    <div class="vhd">
+      <button class="back" data-go="menu" aria-label="Vissza">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div><h1 id="h-cart">Kosár</h1><div class="sub" id="sub-cart"></div></div>
+    </div>
+    <div id="cartList"></div>
+    <div class="totals" id="cartTotals" hidden>
+      <div class="trow big"><span id="t-cart-lbl">Összesen</span><span id="t-cart">0 Ft</span></div>
+      <p class="note" id="cartNote"></p>
+    </div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="v-checkout" class="view" hidden>
+    <div class="vhd">
+      <button class="back" data-go="cart" aria-label="Vissza">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <div><h1 id="h-co">Adatok</h1><div class="sub" id="sub-co"></div></div>
+    </div>
+    <form class="form" id="coForm" novalidate>
+      <div class="seg" id="modeSeg" role="group" aria-label="Kiszállítás vagy elvitel">
+        <button type="button" data-mode="delivery" aria-pressed="true" id="segDelivery"></button>
+        <button type="button" data-mode="pickup" aria-pressed="false" id="segPickup"></button>
+      </div>
+      <div class="field" id="f-name">
+        <label for="i-name" id="l-name"></label>
+        <input id="i-name" name="name" type="text" autocomplete="name" enterkeyhint="next">
+        <div class="err" id="e-name"></div>
+      </div>
+      <div class="field" id="f-phone">
+        <label for="i-phone" id="l-phone"></label>
+        <input id="i-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next">
+        <div class="err" id="e-phone"></div>
+      </div>
+      <div class="field" id="f-addr">
+        <label for="i-addr" id="l-addr"></label>
+        <textarea id="i-addr" name="addr" rows="2" autocomplete="street-address"></textarea>
+        <div class="err" id="e-addr"></div>
+      </div>
+      <div class="field" id="f-note">
+        <label for="i-note" id="l-note"></label>
+        <textarea id="i-note" name="note" rows="2"></textarea>
+      </div>
+    </form>
+    <div class="sum" id="coSum"></div>
+    <p class="note" id="coNote"></p>
+  </section>
+</main>
+
+<div class="bottombar" id="bottombar" hidden></div>
+
+<script>
+/* ---------- data ---------- */
+const MENU = [{"id":"grill-csirke","hu":"Grill csirke","en":"Grilled chicken","items":[{"hu":"Fél grill csirke","en":"Half grilled chicken","p":[{"l":"","v":"4 490 Ft"}],"a":[3,6,7,10],"dhu":"Választható meleg köret: rizs vagy sült burgonya; hideg köret: coleslaw saláta vagy friss, ropogós zöldségek.","den":"Choice of hot side: rice or fries; cold side: coleslaw or fresh, crisp vegetables.","img":"img/fel-grill-csirke.webp"},{"hu":"Egész grill csirke","en":"Whole grilled chicken","p":[{"l":"","v":"7 990 Ft"}],"a":[3,6,7,10],"dhu":"Egész csirke a nyárson, választható meleg körettel (rizs vagy sült burgonya) és hideg körettel (coleslaw vagy friss zöldség).","den":"Whole chicken from the spit, with your choice of hot side (rice or fries) and cold side (coleslaw or fresh vegetables).","img":"img/egesz-grill-csirke.webp"}]},{"id":"shawarma-gyros","hu":"Shawarma & gyros","en":"Shawarma & gyros","items":[{"hu":"Arab shawarma","en":"Arabic shawarma","p":[{"l":"","v":"2 790 Ft"}],"a":[1,7,10],"dhu":"Arab fűszerezésű, forgó nyárson sült hús arab kenyérben, friss zöldségekkel és szósszal.","den":"Slow-roasted meat with Arabic spices in Arabic bread, with fresh vegetables and sauce.","img":"img/arab-shawarma.webp"},{"hu":"Klasszikus gyros pita","en":"Classic gyros pita","p":[{"l":"","v":"1 990 Ft"}],"a":[1,7],"dhu":"Fűszeres gyros hús, friss zöldségek és szósz pitában tálalva.","den":"Seasoned gyros meat with fresh vegetables and sauce, served in pita.","img":"img/gyros-pita.webp"},{"hu":"Shawarma tál menü","en":"Shawarma platter","p":[{"l":"","v":"3 290 Ft"}],"a":[7,10],"dhu":"Gyros hús friss zöldségekkel, rizzsel és szósszal.","den":"Gyros meat with fresh vegetables, rice and sauce.","img":"img/shawarma-tal.webp"}]},{"id":"hawashi","hu":"Hawashi","en":"Hawawshi","items":[{"hu":"Egyiptomi hawashi","en":"Egyptian hawawshi","p":[{"l":"","v":"3 290 Ft"}],"a":[1],"dhu":"Fűszeres darált marhával töltött, ropogósra sütött arab kenyér hagymával és paprikával.","den":"Arabic bread stuffed with spiced minced beef, onion and pepper, grilled until crisp.","img":"img/hawashi.webp"}]},{"id":"szenes-grill","hu":"Szenes grill","en":"Charcoal grill","items":[{"hu":"Shish tawook menü","en":"Shish tawook","p":[{"l":"","v":"4 290 Ft"}],"a":[1,9,10],"dhu":"Fűszeres, szenes grillen sült csirkekockák kaliforniai paprikával, paradicsommal, egyiptomi rizzsel vagy arab kenyérrel, ZAD szósszal.","den":"Spiced chicken skewers from the charcoal grill with peppers and tomato, Egyptian rice or Arabic bread, and ZAD sauce.","img":"img/shish-tawook.webp"},{"hu":"ZAD vegyes grilltál","en":"ZAD mixed grill","p":[{"l":"","v":"6 990 Ft"}],"a":[7,9,10],"dhu":"Grillezett sajt, csirkemell, bélszín, sült burgonya, rizs és friss, ropogós zöldségek.","den":"Grilled cheese, chicken breast, beef tenderloin, fries, rice and fresh, crisp vegetables.","img":"img/zad-vegyes-grilltal.webp"}]},{"id":"burgerek","hu":"Burgerek","en":"Burgers","note_hu":"Minden burger menü sült burgonyával és szósszal kerül felszolgálásra.","note_en":"All burger menus are served with fries and sauce.","items":[{"hu":"ZAD speciális burger menü","en":"ZAD signature burger","p":[{"l":"","v":"4 890 Ft"}],"a":[1,7],"dhu":"Dupla marhahúspogácsa, cheddar sajt, paradicsom, karamellizált hagyma, ananász, ZAD szósz, sült burgonyával és tripla mártogatóssal.","den":"Double beef patty, cheddar, tomato, caramelised onion, pineapple, ZAD sauce, served with fries and three dips.","img":"img/zad-burger.webp"},{"hu":"Smash burger menü","en":"Smash burger","p":[{"l":"","v":"4 290 Ft"}],"a":[1,7],"dhu":"Lapított marhahúspogácsa, cheddar sajt, hagyma, saláta, paradicsom, sült burgonya és választható szósz.","den":"Smashed beef patty, cheddar, onion, lettuce, tomato, fries and a sauce of your choice.","img":"img/smash-burger.webp"}]},{"id":"vegetarianus","hu":"Vegetáriánus ételek","en":"Vegetarian","items":[{"hu":"Vegetáriánus arab tál","en":"Vegetarian Arabic bowl","p":[{"l":"","v":"3 490 Ft"}],"a":[1,7,10],"dhu":"Falafel, friss ropogós zöldségek és joghurtos-fokhagymás szósz.","den":"Falafel with fresh, crisp vegetables and a yoghurt-garlic sauce.","img":"img/vegetarianus-arab-tal.webp"},{"hu":"Falafel arab kenyérben","en":"Falafel in Arabic bread","p":[{"l":"","v":"2 100 Ft"}],"a":[1,7],"dhu":"Falafel arab kenyérben, paradicsommal, uborkával, sült burgonyával és joghurtos-fokhagymás szósszal.","den":"Falafel in Arabic bread with tomato, cucumber, fries and yoghurt-garlic sauce."}]},{"id":"koretek-szoszok","hu":"Köretek és szószok","en":"Sides & sauces","note_hu":"Az ételek közös konyhán készülnek, ahol glutént, tejet, tojást és mustárt is használunk, ezért nyomokban ezek előfordulhatnak.","note_en":"Prepared in a shared kitchen that also handles gluten, milk, egg and mustard, so traces may be present.","items":[{"hu":"ZAD fokhagymás szósz","en":"ZAD garlic sauce","p":[{"l":"60 ml","v":"590 Ft"}],"a":[3,7,10],"dhu":"Klasszikus arab fokhagymás szósz kis dobozban, grillezett húsokhoz, shawarmához és sült burgonyához.","den":"Classic Arabic garlic sauce in a small box, for grilled meats, shawarma and fries.","img":"img/fokhagymas-szosz.webp"},{"hu":"ZAD szósz","en":"ZAD sauce","p":[{"l":"60 ml","v":"490 Ft"}],"a":[3,10],"dhu":"A ház saját szóssza kis dobozban, burgerekhez, grillezett húsokhoz és sült burgonyához.","den":"Our own house sauce in a small box, for burgers, grilled meats and fries.","img":"img/zad-szosz.webp"},{"hu":"ZAD csípős szósz","en":"ZAD spicy sauce","p":[{"l":"60 ml","v":"490 Ft"}],"a":[],"dhu":"A ház csípős szóssza kis dobozban, burgerekhez, grillezett húsokhoz és sült burgonyához.","den":"Our own spicy sauce in a small box, for burgers, grilled meats and fries.","img":"img/csipos-szosz.webp"},{"hu":"Ketchup","en":"Ketchup","p":[{"l":"40 g","v":"290 Ft"}],"a":[],"dhu":"Paradicsomszósz kis adagban, sült burgonyához.","den":"Tomato ketchup, small portion, for fries.","img":"img/ketchup.webp"},{"hu":"Majonéz","en":"Mayonnaise","p":[{"l":"40 g","v":"290 Ft"}],"a":[3,10],"dhu":"Krémes majonéz kis adagban, sült burgonyához és burgerekhez.","den":"Creamy mayonnaise, small portion, for fries and burgers.","img":"img/majonez.webp"},{"hu":"Sült burgonya","en":"French fries","p":[{"l":"200 g","v":"1 090 Ft"}],"a":[],"dhu":"Ropogósra sült burgonya, önálló adag.","den":"Crispy fried potatoes, a full portion on its own.","img":"img/sult-burgonya.webp"}]},{"id":"desszertek","hu":"Desszertek","en":"Desserts","items":[{"hu":"Tiramisu","en":"Tiramisu","p":[{"l":"","v":"1 790 Ft"}],"a":[1,7]},{"hu":"Baklava","en":"Baklava","p":[{"l":"","v":"1 290 Ft"}],"a":[1,8]},{"hu":"Csokoládés lávatorta","en":"Chocolate lava cake","p":[{"l":"","v":"1 990 Ft"}],"a":[1,3,7]},{"hu":"Epres sajttorta","en":"Strawberry cheesecake","p":[{"l":"","v":"1 990 Ft"}],"a":[1,3,7]}]},{"id":"forro-italok","hu":"Forró italok","en":"Hot drinks","items":[{"hu":"Arab tea","en":"Arabic tea","p":[{"l":"","v":"990 Ft"}],"a":[]},{"hu":"Espresso","en":"Espresso","p":[{"l":"","v":"790 Ft"}],"a":[]},{"hu":"Cappuccino","en":"Cappuccino","p":[{"l":"","v":"1 090 Ft"}],"a":[7]},{"hu":"Latte macchiato","en":"Latte macchiato","p":[{"l":"","v":"1 290 Ft"}],"a":[7]},{"hu":"Cortado","en":"Cortado","p":[{"l":"","v":"990 Ft"}],"a":[7]},{"hu":"Forró csokoládé","en":"Hot chocolate","p":[{"l":"","v":"1 390 Ft"}],"a":[7]},{"hu":"Fehér forró csokoládé","en":"White hot chocolate","p":[{"l":"","v":"1 390 Ft"}],"a":[7]},{"hu":"Étcsokoládés forró csokoládé","en":"Dark hot chocolate","p":[{"l":"","v":"1 390 Ft"}],"a":[7]},{"hu":"Növényi tej","en":"Plant milk","p":[{"l":"","v":"200 Ft / dl"}],"a":[],"dhu":"A forró italokhoz, választás szerint.","den":"For the hot drinks, on request."}]},{"id":"uditok","hu":"Üdítők","en":"Soft drinks","items":[{"hu":"Szénsavas üdítők","en":"Soft drinks","p":[{"l":"0,33 l","v":"790 Ft"},{"l":"0,5 l","v":"890 Ft"}],"a":[],"dhu":"Coca-Cola, Coca-Cola Zero, Fanta, Sprite, Kinley.","den":"Coca-Cola, Coca-Cola Zero, Fanta, Sprite, Kinley.","img":"img/szensavas-uditok.webp"},{"hu":"Gyümölcslé","en":"Fruit juice","p":[{"l":"0,33 l","v":"990 Ft"}],"a":[],"dhu":"Különböző ízekben.","den":"In several flavours."},{"hu":"Fuzetea","en":"Iced tea","p":[{"l":"0,5 l","v":"890 Ft"}],"a":[]},{"hu":"Ásványvíz","en":"Mineral water","p":[{"l":"0,5 l","v":"790 Ft"}],"a":[]},{"hu":"Friss limonádé","en":"Fresh lemonade","p":[{"l":"0,4 l","v":"1 490 Ft"}],"a":[],"dhu":"Piros gyümölcsös vagy citrus-menta.","den":"Red fruit or citrus-mint."}]}];
+const ALLERGENS = [["Glutént tartalmazó gabonafélék","Cereals containing gluten"],["Rákfélék","Crustaceans"],["Tojás","Eggs"],["Hal","Fish"],["Földimogyoró","Peanuts"],["Szójabab","Soybeans"],["Tej","Milk"],["Diófélék","Nuts"],["Zeller","Celery"],["Mustár","Mustard"],["Szezámmag","Sesame seeds"],["Puhatestűek","Molluscs"]];
+const PHONE = "36705988088";
+const PHONE_DISP = "+36 70 598 8088";
+
+/* ---------- i18n ---------- */
+const T = {
+  hu: {
+    order:"Rendelés", cart:"Kosár", items:"tétel", back:"Vissza",
+    lead:"Válassz az étlapról, tedd a kosárba, majd küldd el a rendelést WhatsAppon. Az árak forintban értendők és az áfát tartalmazzák.",
+    allergens:"Allergének", legal:"A képek a saját konyhánkban készültek. Az árak forintban értendők, az áfát tartalmazzák. · Prices are in HUF and include VAT.",
+    add:"Hozzáadás", plus:"Hozzáadás a kosárhoz", minus:"Egy tétel elvétele",
+    cartEmpty:"A kosár üres.", cartEmptyHint:"Válassz az étlapról, és a tételek ide kerülnek.",
+    browse:"Étlap megtekintése", total:"Összesen", toCheckout:"Tovább az adatokhoz",
+    subtotal:"Részösszeg", vat:"Az ár az áfát tartalmazza",
+    cartNote:"A rendelést WhatsAppon küldjük el a restorannak, ahol visszaigazolják.",
+    yourData:"Adatok", name:"Név", phone:"Telefonszám", address:"Szállítási cím", notes:"Megjegyzés (opcionális)",
+    namePh:"Keresztnév, vezetéknév", phonePh:"+36 …", addrPh:"Utca, házszám, emelet, város", notesPh:"Pl. csípős szósz nélkül",
+    req:"Kérjük, töltsd ki.", reqAddr:"Add meg a szállítási címet.",
+    delivery:"Kiszállítás", pickup:"Elvitel", pickupAddr:"Átvétel a helyszínen: Király utca 17.",
+    summary:"Rendelés összegzése", send:"Küldés WhatsAppon",
+    sendNote:"A WhatsApp üzenetben tudod még módosítani a rendelést, mielőtt elküldöd.",
+    orderHead:"Szia! Rendelni szeretnék a ZAD Restaurant weboldaláról.",
+    mName:"Név", mPhone:"Telefonszám", mAddr:"Szállítási cím", mNote:"Megjegyzés",
+    mItems:"Tételek", mTotal:"Összesen", mMode:"Átvétel módja", mModeDelivery:"Kiszállítás", mModePickup:"Elvitel a helyszínen",
+    emptyCartMsg:"A kosár üres.", added:"A kosárba került.",
+    iosTip:"<b>Telepítés iPhone-ra:</b> nyomd meg a Megosztás gombot, majd az „Kezdőképernyőhöz adás” opciót.",
+    install:"Telepítés", installLong:"Telepítés a kezdőképernyőre", installHow:"Nyisd meg a böngésző menüjét, és válaszd a „Telepítés” vagy „Kezdőképernyőhöz adás” opciót.", close:"Bezárás"
+  },
+  en: {
+    order:"Order", cart:"Cart", items:"items", back:"Back",
+    lead:"Pick from the menu, add to your cart, then send the order on WhatsApp. Prices are in HUF and include VAT.",
+    allergens:"Allergens", legal:"Photos taken in our own kitchen. Prices are in HUF and include VAT.",
+    add:"Add", plus:"Add to cart", minus:"Remove one",
+    cartEmpty:"Your cart is empty.", cartEmptyHint:"Pick something from the menu and the items will show up here.",
+    browse:"Browse the menu", total:"Total", toCheckout:"Continue to details",
+    subtotal:"Subtotal", vat:"Price includes VAT",
+    cartNote:"We send the order to the restaurant on WhatsApp, where they confirm it.",
+    yourData:"Your details", name:"Name", phone:"Phone", address:"Delivery address", notes:"Note (optional)",
+    namePh:"First and last name", phonePh:"+36 …", addrPh:"Street, number, floor, city", notesPh:"e.g. no spicy sauce",
+    req:"Please fill this in.", reqAddr:"Please add the delivery address.",
+    delivery:"Delivery", pickup:"Pickup", pickupAddr:"Collect at Király utca 17.",
+    summary:"Order summary", send:"Send on WhatsApp",
+    sendNote:"You can still change the order in the WhatsApp message before you send it.",
+    orderHead:"Hi! I'd like to order from the ZAD Restaurant website.",
+    mName:"Name", mPhone:"Phone", mAddr:"Address", mNote:"Note",
+    mItems:"Items", mTotal:"Total", mMode:"Type", mModeDelivery:"Delivery", mModePickup:"Pickup",
+    emptyCartMsg:"Your cart is empty.", added:"Added to cart.",
+    iosTip:"<b>Install on iPhone:</b> tap the Share button, then “Add to Home Screen”.",
+    install:"Install", installLong:"Install to home screen", installHow:"Open your browser menu and choose \u201cInstall\u201d or \u201cAdd to Home Screen\u201d.", close:"Close"
+  }
+};
+let lang = (localStorage.getItem("zad_lang") === "en") ? "en" : "hu";
+const t = k => T[lang][k] || k;
+
+/* ---------- state ---------- */
+const LS_CART = "zad_cart_v2";
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem(LS_CART) || "{}") || {}; } catch (e) { cart = {}; }
+let mode = localStorage.getItem("zad_mode") || "delivery";
+let view = "menu";
+
+const saveCart = () => { try { localStorage.setItem(LS_CART, JSON.stringify(cart)); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const num = s => parseInt(String(s).replace(/[^0-9]/g, ""), 10) || 0;
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " Ft";
+const itemName = it => (lang === "en" && it.en) ? it.en : it.hu;
+const itemDesc = it => (lang === "en" && it.den) ? it.den : (it.dhu || "");
+
+/* flatten for keys */
+const IDX = {};
+MENU.forEach(sec => sec.items.forEach((it, i) => { IDX[sec.id + ":" + i] = { sec, it, i }; }));
+
+const cartLines = () => Object.entries(cart).filter(([, l]) => l.qty > 0);
+const cartCount = () => cartLines().reduce((n, [, l]) => n + l.qty, 0);
+const cartTotal = () => cartLines().reduce((n, [, l]) => n + l.qty * l.price, 0);
+
+function addToCart(key, varIdx) {
+  const rec = IDX[key]; if (!rec) return;
+  const { sec, it } = rec;
+  const p = it.p[varIdx] || it.p[0];
+  const k = key + "|" + varIdx;
+  if (!cart[k]) {
+    cart[k] = { key, vi: varIdx, label: p.l || "", price: num(p.v), hu: it.hu, en: it.en, secHu: sec.hu, secEn: sec.en, qty: 0 };
+  }
+  cart[k].qty++;
+  saveCart(); paint();
+}
+function setQty(k, d) {
+  if (!cart[k]) return;
+  cart[k].qty += d;
+  if (cart[k].qty <= 0) delete cart[k];
+  saveCart(); paint();
+}
+function removeLine(k) { delete cart[k]; saveCart(); paint(); }
+
+/* ---------- render: menu ---------- */
+function renderMenu() {
+  const host = document.getElementById("menuList");
+  host.innerHTML = MENU.map(sec => {
+    const items = sec.items.map((it, i) => {
+      const key = sec.id + ":" + i;
+      const img = it.img ? `<img class="thumb" src="/menu/${it.img}" alt="${esc(it.hu)}" width="74" height="74" loading="lazy" decoding="async">` : `<span class="thumb ph" aria-hidden="true">ZAD</span>`;
+      const alg = (it.a && it.a.length) ? `<span class="alg" aria-label="${t("allergens")}: ${it.a.join(", ")}">${it.a.map(n => `<i>${n}</i>`).join("")}</span>` : "";
+      const desc = itemDesc(it);
+      const multi = it.p.length > 1;
+      const priceHtml = it.p.map((p, vi) => {
+        const lbl = p.l ? `<small>${esc(p.l)}</small>` : "";
+        if (multi) {
+          return `<div class="varrow"><span class="price">${lbl}${esc(p.v)}</span><span class="ctl" data-holder="${key}|${vi}">${ctrl(key, vi)}</span></div>`;
+        }
+        return `<span class="price">${lbl}${esc(p.v)}</span>`;
+      }).join("");
+      return `<article class="it">
+        ${img}
+        <div class="it-body">
+          <div class="it-top"><h3>${esc(itemName(it))}</h3>${alg}</div>
+          ${desc ? `<p class="desc">${esc(desc)}</p>` : ""}
+          ${multi ? `<div class="var">${priceHtml}</div>` : `<div class="it-foot">${priceHtml}<span class="ctl" data-holder="${key}|0">${ctrl(key, 0)}</span></div>`}
+        </div>
+      </article>`;
+    }).join("");
+    return `<section class="sec" id="sec-${sec.id}">
+      <div class="sec-head"><h2>${esc(lang === "en" ? sec.en : sec.hu)}</h2><span class="cnt">${sec.items.length}</span></div>
+      ${sec["note_" + lang] ? `<p class="sec-note">${esc(sec["note_" + lang])}</p>` : ""}
+      <div class="list">${items}</div>
+    </section>`;
+  }).join("");
+
+  document.getElementById("algList").innerHTML = ALLERGENS.map((a, i) =>
+    `<li><b>${i + 1}</b><span>${esc(a[lang === "en" ? 1 : 0])}</span></li>`).join("");
+
+  document.getElementById("cats").innerHTML = MENU.map(sec =>
+    `<button class="cat" role="tab" aria-selected="false" data-sec="${sec.id}">${esc(lang === "en" ? sec.en : sec.hu)}</button>`).join("");
+}
+
+function ctrl(key, vi) {
+  const line = cart[key + "|" + vi];
+  const q = line ? line.qty : 0;
+  if (q > 0) {
+    return `<div class="stepper"><button data-dec="${key}|${vi}" aria-label="${t("minus")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button><span>${q}</span><button data-inc="${key}|${vi}" aria-label="${t("plus")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>`;
+  }
+  return `<button class="add" data-inc="${key}|${vi}" aria-label="${t("plus")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>`;
+}
+
+/* ---------- render: cart ---------- */
+function renderCart() {
+  const lines = cartLines();
+  const host = document.getElementById("cartList");
+  const tot = document.getElementById("cartTotals");
+  if (!lines.length) {
+    host.innerHTML = `<div class="empty"><span class="big">${t("cartEmpty")}</span>${t("cartEmptyHint")}<div style="margin-top:18px"><button class="bbtn" style="max-width:280px;margin:0 auto" data-go="menu">${t("browse")}</button></div></div>`;
+    tot.hidden = true;
+    return;
+  }
+  host.innerHTML = lines.map(([k, l]) => {
+    const name = (lang === "en" && l.en) ? l.en : l.hu;
+    const sec = (lang === "en" && l.secEn) ? l.secEn : l.secHu;
+    return `<div class="cline">
+      <div class="stepper"><button data-dec="${k}" aria-label="${t("minus")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button><span>${l.qty}</span><button data-inc="${k}" aria-label="${t("plus")}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div class="cline-body"><h3>${esc(name)}</h3><div class="meta">${esc(sec)}${l.label ? " · " + esc(l.label) : ""}</div></div>
+      <div class="lt">${fmt(l.price * l.qty)}</div>
+      <button class="rm" data-rm="${k}" aria-label="${lang === "en" ? "Remove" : "Törlés"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>`;
+  }).join("");
+  tot.hidden = false;
+  document.getElementById("t-cart").textContent = fmt(cartTotal());
+}
+
+/* ---------- render: checkout ---------- */
+function renderCheckout() {
+  const lines = cartLines();
+  document.getElementById("coSum").innerHTML = `<h2>${t("summary")}</h2>` +
+    lines.map(([, l]) => `<div class="sline"><span>${l.qty} × ${esc((lang === "en" && l.en) ? l.en : l.hu)}${l.label ? " · " + esc(l.label) : ""}</span><span>${fmt(l.price * l.qty)}</span></div>`).join("") +
+    `<div class="stotal"><span>${t("total")}</span><span>${fmt(cartTotal())}</span></div>`;
+  document.getElementById("coNote").textContent = t("sendNote");
+}
+
+/* ---------- paint ---------- */
+function paint() {
+  const n = cartCount();
+  const badge = document.getElementById("badge");
+  badge.hidden = n === 0;
+  badge.textContent = n;
+  document.getElementById("sub-cart").textContent = n + " " + t("items");
+
+  if (view === "menu") renderMenuControls();
+  if (view === "cart") renderCart();
+  if (view === "checkout") renderCheckout();
+  renderBar();
+}
+
+/* update only the qty controls in place so the menu does not scroll-jump */
+function renderMenuControls() {
+  MENU.forEach(sec => sec.items.forEach((it, i) => {
+    const key = sec.id + ":" + i;
+    it.p.forEach((p, vi) => {
+      const k = key + "|" + vi;
+      const holder = document.querySelector(`[data-holder="${k}"]`);
+      if (holder) holder.innerHTML = ctrl(key, vi);
+    });
+  }));
+}
+
+function renderBar() {
+  const bar = document.getElementById("bottombar");
+  const n = cartCount();
+  if (view === "menu") {
+    if (!n) { bar.hidden = true; return; }
+    bar.hidden = false;
+    bar.innerHTML = `<button class="bbtn" data-go="cart"><span class="n">${n}</span><span>${t("cart")}</span><span class="t">${fmt(cartTotal())}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>`;
+  } else if (view === "cart") {
+    if (!n) { bar.hidden = true; return; }
+    bar.hidden = false;
+    bar.innerHTML = `<button class="bbtn" data-go="checkout"><span>${t("toCheckout")}</span><span class="t">${fmt(cartTotal())}</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>`;
+  } else {
+    bar.hidden = false;
+    bar.innerHTML = `<button class="bbtn wa" id="sendBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.34-.53.05-1.03.24-3.47-.72-2.94-1.16-4.8-4.19-4.95-4.39-.14-.2-1.17-1.56-1.17-2.98 0-1.42.75-2.11 1.01-2.4.26-.29.57-.36.76-.36l.55.01c.17 0 .41-.07.64.49.24.58.8 1.99.87 2.13.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.93-1.14.19-.29.39-.24.65-.14.26.09 1.67.79 1.96.93.29.15.48.22.55.34.07.13.07.75-.17 1.43z"/></svg><span>${t("send")}</span><span class="t">${fmt(cartTotal())}</span></button>`;
+    document.getElementById("sendBtn").addEventListener("click", sendOrder);
+  }
+}
+
+/* ---------- views ---------- */
+function go(v) {
+  if (v === "checkout" && !cartCount()) v = "cart";
+  view = v;
+  document.getElementById("v-menu").hidden = v !== "menu";
+  document.getElementById("v-cart").hidden = v !== "cart";
+  document.getElementById("v-checkout").hidden = v !== "checkout";
+  document.getElementById("cats").hidden = v !== "menu";
+  if (v === "cart") { renderCart(); document.getElementById("h-cart").textContent = t("cart"); }
+  if (v === "checkout") { renderCheckout(); }
+  paint();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+/* ---------- checkout -> whatsapp ---------- */
+function buildMessage() {
+  const name = (document.getElementById("i-name").value || "").trim();
+  const phone = (document.getElementById("i-phone").value || "").trim();
+  const addr = (document.getElementById("i-addr").value || "").trim();
+  const note = (document.getElementById("i-note").value || "").trim();
+  const lines = cartLines();
+  const out = [t("orderHead"), ""];
+  out.push(t("mName") + ": " + name);
+  out.push(t("mPhone") + ": " + phone);
+  out.push(t("mMode") + ": " + (mode === "pickup" ? t("mModePickup") : t("mModeDelivery")));
+  if (mode === "delivery" && addr) out.push(t("mAddr") + ": " + addr);
+  if (note) out.push(t("mNote") + ": " + note);
+  out.push("");
+  out.push(t("mItems") + ":");
+  lines.forEach(([, l]) => {
+    const nm = (lang === "en" && l.en) ? l.en : l.hu;
+    out.push(l.qty + " × " + nm + (l.label ? " (" + l.label + ")" : "") + " — " + fmt(l.price * l.qty));
+  });
+  out.push("");
+  out.push(t("mTotal") + ": " + fmt(cartTotal()));
+  return out.join("\n");
+}
+
+function validate() {
+  let ok = true;
+  const name = document.getElementById("i-name").value.trim();
+  const phone = document.getElementById("i-phone").value.trim();
+  const addr = document.getElementById("i-addr").value.trim();
+  document.getElementById("f-name").classList.toggle("bad", !name);
+  document.getElementById("f-phone").classList.toggle("bad", !phone);
+  const needAddr = mode === "delivery";
+  document.getElementById("f-addr").classList.toggle("bad", needAddr && !addr);
+  if (!name || !phone || (needAddr && !addr)) ok = false;
+  if (!ok) {
+    const bad = document.querySelector(".field.bad input, .field.bad textarea");
+    if (bad) bad.focus();
+  }
+  return ok;
+}
+
+function sendOrder() {
+  if (!cartCount()) return;
+  if (!validate()) return;
+  const url = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(buildMessage());
+  window.location.href = url;
+}
+
+/* ---------- language ---------- */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.getElementById("langBtn").textContent = lang === "hu" ? "EN" : "HU";
+  document.getElementById("h-menu").textContent = t("order");
+  document.getElementById("lead-menu").textContent = t("lead");
+  document.getElementById("h-alg").textContent = t("allergens");
+  document.getElementById("legal").textContent = t("legal");
+  document.getElementById("h-cart").textContent = t("cart");
+  document.getElementById("h-co").textContent = t("yourData");
+  document.getElementById("sub-co").textContent = t("summary");
+  document.getElementById("segDelivery").textContent = t("delivery");
+  document.getElementById("segPickup").textContent = t("pickup");
+  document.getElementById("l-name").textContent = t("name");
+  document.getElementById("l-phone").textContent = t("phone");
+  document.getElementById("l-addr").textContent = t("address");
+  document.getElementById("l-note").textContent = t("notes");
+  document.getElementById("i-name").placeholder = t("namePh");
+  document.getElementById("i-phone").placeholder = t("phonePh");
+  document.getElementById("i-addr").placeholder = t("addrPh");
+  document.getElementById("i-note").placeholder = t("notesPh");
+  document.getElementById("e-name").textContent = t("req");
+  document.getElementById("e-phone").textContent = t("req");
+  document.getElementById("e-addr").textContent = t("reqAddr");
+  document.getElementById("t-cart-lbl").textContent = t("total");
+  document.getElementById("cartNote").textContent = t("cartNote");
+  const ios = document.getElementById("iosTip");
+  if (ios.dataset.show === "1") {
+    ios.innerHTML = `<div class="ios-tip"><span>${t("iosTip")}</span><button id="iosX">${t("close")}</button></div>`;
+    document.getElementById("iosX").onclick = () => { ios.innerHTML = ""; ios.dataset.show = "0"; localStorage.setItem("zad_ios_tip", "1"); };
+  }
+  const ib = document.getElementById("installBtn");
+  if (ib) ib.textContent = t("installLong");
+  renderMenu();
+  paint();
+  if (view === "cart") renderCart();
+  if (view === "checkout") renderCheckout();
+}
+
+/* ---------- events ---------- */
+document.getElementById("langBtn").addEventListener("click", () => {
+  lang = lang === "hu" ? "en" : "hu";
+  localStorage.setItem("zad_lang", lang);
+  applyLang();
+});
+
+document.getElementById("cartBtn").addEventListener("click", () => go("cart"));
+
+document.addEventListener("click", e => {
+  const goBtn = e.target.closest("[data-go]");
+  if (goBtn) { go(goBtn.dataset.go); return; }
+  const inc = e.target.closest("[data-inc]");
+  if (inc) { const [key, vi] = inc.dataset.inc.split("|"); addToCart(key, parseInt(vi, 10) || 0); return; }
+  const dec = e.target.closest("[data-dec]");
+  if (dec) { setQty(dec.dataset.dec, -1); return; }
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { removeLine(rm.dataset.rm); return; }
+  const cat = e.target.closest(".cat");
+  if (cat) {
+    document.querySelectorAll(".cat").forEach(b => b.setAttribute("aria-selected", String(b === cat)));
+    const el = document.getElementById("sec-" + cat.dataset.sec);
+    if (el) {
+      const off = document.getElementById("hd").offsetHeight + 8;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
+    }
+    return;
+  }
+  const seg = e.target.closest("[data-mode]");
+  if (seg) {
+    mode = seg.dataset.mode;
+    localStorage.setItem("zad_mode", mode);
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+    document.getElementById("f-addr").hidden = false;
+    document.getElementById("i-addr").placeholder = mode === "pickup" ? t("pickupAddr") : t("addrPh");
+  }
+});
+
+/* mark the current section in the chips */
+const secObserver = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      document.querySelectorAll(".cat").forEach(b => b.setAttribute("aria-selected", String(b.dataset.sec === en.target.id.replace("sec-", ""))));
+    }
+  });
+}, { rootMargin: "-130px 0px -70% 0px" });
+
+/* ---------- boot ---------- */
+renderMenu();
+document.querySelectorAll(".sec").forEach(s => secObserver.observe(s));
+document.getElementById("i-addr").hidden = false;
+
+// iOS install tip
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+if (isIOS && !standalone && !localStorage.getItem("zad_ios_tip")) {
+  document.getElementById("iosTip").dataset.show = "1";
+}
+applyLang();
+go("menu");
+
+/* install */
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
+function installHint() {
+  const host = document.getElementById("iosTip");
+  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; return; }
+  host.dataset.show = "1";
+  host.innerHTML = `<div class="ios-tip"><span>${isIOS ? t("iosTip") : t("installHow")}</span><button id="iosX">${t("close")}</button></div>`;
+  document.getElementById("iosX").onclick = () => { host.innerHTML = ""; host.dataset.show = "0"; localStorage.setItem("zad_ios_tip", "1"); };
+  host.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+document.getElementById("installBtn").textContent = t("installLong");
+document.getElementById("installBtn").addEventListener("click", installHint);
+window.addEventListener("appinstalled", () => { document.getElementById("installBtn").parentNode.hidden = true; });
+
+/* service worker */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/app/sw.js", { scope: "/app/" }).catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
