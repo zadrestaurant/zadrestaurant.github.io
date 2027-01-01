@@ -423,8 +423,8 @@
         <p><span data-hu="A saját futárunkkal visszük házhoz a rendelést, a nyitvatartás ideje alatt." data-en="Our own driver brings your order to your door during opening hours.">A saját futárunkkal visszük házhoz a rendelést, a nyitvatartás ideje alatt.</span></p>
       </div>
       <div class="panel" style="margin-top:32px;max-width:760px">
-        <p style="margin:0;font-size:16.5px;line-height:1.6;color:var(--cream)"><span data-hu="A házhozszállítás díja 500 Ft. A minimum rendelést a rendelés visszaigazolásakor egyeztetjük." data-en="The delivery fee is 500 HUF. We confirm the minimum order when we confirm your order.">A házhozszállítás díja 500 Ft. A minimum rendelést a rendelés visszaigazolásakor egyeztetjük.</span></p>
-        <p class="fine" style="margin-top:16px"><span data-hu="Kiszállítási idő a nyitvatartás szerint: hétfő–szerda 11:00–23:59, csütörtök 11:00–01:00, péntek–szombat 11:00–03:00, vasárnap 11:00–24:00." data-en="Delivery hours follow our opening hours: Mon–Wed 11:00–23:59, Thu 11:00–01:00, Fri–Sat 11:00–03:00, Sun 11:00–24:00.">Kiszállítási idő a nyitvatartás szerint: hétfő–szerda 11:00–23:59, csütörtök 11:00–01:00, péntek–szombat 11:00–03:00, vasárnap 11:00–24:00.</span></p>
+        <p style="margin:0;font-size:16.5px;line-height:1.6;color:var(--cream)"><span data-hu="A házhozszállítás díja 500 Ft. A kiszállítás minimum rendelési értéke 3 000 Ft." data-en="The delivery fee is 500 HUF. The minimum order for delivery is 3,000 HUF.">A házhozszállítás díja 500 Ft. A kiszállítás minimum rendelési értéke 3 000 Ft.</span></p>
+        <p class="fine" style="margin-top:16px"><span id="deliveryHoursText" data-hu="Kiszállítási idő a nyitvatartás szerint: hétfő–szerda 11:00–23:59, csütörtök 11:00–01:00, péntek–szombat 11:00–03:00, vasárnap 11:00–24:00." data-en="Delivery hours follow our opening hours: Mon–Wed 11:00–23:59, Thu 11:00–01:00, Fri–Sat 11:00–03:00, Sun 11:00–24:00." data-holiday-hu="Ünnepi időszak (2026. december 30. – 2027. január 2.): a házhozszállítás 04:00-ig elérhető." data-holiday-en="Holiday period (30 December 2026–2 January 2027): delivery available until 04:00.">Kiszállítási idő a nyitvatartás szerint: hétfő–szerda 11:00–23:59, csütörtök 11:00–01:00, péntek–szombat 11:00–03:00, vasárnap 11:00–24:00.</span></p>
       </div>
       <div style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
         <a class="btn btn-gold" href="app/"><span data-hu="Rendelés az appban" data-en="Order in the app">Rendelés az appban</span></a>
@@ -546,8 +546,7 @@
             <tr><td data-hu="Szombat" data-en="Saturday">Szombat</td><td>11:00 – 03:00</td></tr>
             <tr><td data-hu="Vasárnap" data-en="Sunday">Vasárnap</td><td>11:00 – 24:00</td></tr>
           </table>
-          <p class="hours-note"><span data-hu="Ünnepi nyitvatartás: 2026. december 30. – 2027. január 2. között 04:00-ig tartunk nyitva." data-en="Holiday hours: 30 December – 2 January, open until 04:00.">Ünnepi nyitvatartás: 2026. december 30. – 2027. január 2. között 04:00-ig tartunk nyitva.</span></p>
-        </div>
+                  </div>
         <div class="panel map-panel">
           <h3><span data-hu="Térkép" data-en="Map">Térkép</span></h3>
           <p class="fine" style="margin-top:8px"><span data-hu="Király utca 17., 7621 Pécs — a térkép az utcaszámot mutatja." data-en="17 Király utca, 7621 Pécs — the map shows the street number.">Király utca 17., 7621 Pécs — a térkép az utcaszámot mutatja.</span></p>
@@ -693,6 +692,23 @@
     },{rootMargin:'300px'});
     io.observe(v);
   } else { window.addEventListener('load', start); }
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('deliveryHoursText');
+  if(!el) return;
+  function isHoliday(){
+    var parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Budapest',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var date=parts.find(function(p){return p.type==='year'}).value+'-'+parts.find(function(p){return p.type==='month'}).value+'-'+parts.find(function(p){return p.type==='day'}).value;
+    return date>='2026-12-30' && date<='2027-01-02';
+  }
+  function update(){
+    var en=document.documentElement.getAttribute('data-lang')==='en';
+    el.textContent=el.getAttribute(isHoliday()?(en?'data-holiday-en':'data-holiday-hu'):(en?'data-en':'data-hu'));
+  }
+  update();
+  if(window.MutationObserver) new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
 })();
 </script>
 </body>
