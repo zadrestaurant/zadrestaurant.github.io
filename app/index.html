@@ -500,13 +500,21 @@ function renderCart() {
 function deliveryFee() { return mode === "delivery" ? DELIVERY.fee : 0; }
 function orderTotal() { return cartTotal() + deliveryFee(); }
 function belowMin() { return DELIVERY.showMinimum && mode === "delivery" && cartTotal() < DELIVERY.min; }
+function deliveryHours() {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Budapest", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const date = parts.find(p => p.type === "year").value + "-" + parts.find(p => p.type === "month").value + "-" + parts.find(p => p.type === "day").value;
+  if (date >= "2026-12-30" && date <= "2027-01-02") {
+    return lang === "en" ? "Holiday period (30 December 2026–2 January 2027): delivery available until 04:00." : "Ünnepi időszak (2026. december 30. – 2027. január 2.): a házhozszállítás 04:00-ig elérhető.";
+  }
+  return lang === "en" ? DELIVERY.hoursEn : DELIVERY.hoursHu;
+}
 
 function renderCheckout() {
   const lines = cartLines();
   const sub = cartTotal();
   const fee = deliveryFee();
   const area = lang === "en" ? DELIVERY.areaEn : DELIVERY.areaHu;
-  const hours = lang === "en" ? DELIVERY.hoursEn : DELIVERY.hoursHu;
+  const hours = deliveryHours();
 
   const dinfo = document.getElementById("dinfo");
   if (mode === "delivery") {
