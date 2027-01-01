@@ -299,15 +299,13 @@ h1{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;col
    KISZÁLLÍTÁSI BEÁLLÍTÁSOK · DELIVERY SETTINGS
    Everything about delivery lives here and nowhere else.
 
-   showTerms is false: the fee, the minimum order and the area are NOT shown
-   to customers. The checkout says the fee and minimum are agreed when the
-   order is confirmed. The three values below are PLACEHOLDERS, not the
-   restaurant's terms; when they are confirmed, put the real values in and
-   set showTerms to true - one edit, and they appear in the checkout again.
+    showTerms remains false so the minimum and delivery-area settings keep their
+    prior visibility. The fixed delivery fee is handled separately and applies
+    only to delivery orders, never pickup.
    ========================================================================== */
 const DELIVERY = {
-  showTerms: false,             // false = fee and minimum are agreed on confirmation, nothing is shown
-  fee: 990,                     // delivery fee in HUF      [PLACEHOLDER - not shown]
+  showTerms: false,             // keep minimum and area settings as before
+  fee: 500,                     // confirmed delivery fee in HUF
   min: 3000,                    // minimum order in HUF     [PLACEHOLDER - not shown]
   areaHu: "Pécs belváros",      // delivery area, Hungarian [PLACEHOLDER - not shown]
   areaEn: "Pécs city centre",   // delivery area, English   [PLACEHOLDER - not shown]
@@ -334,7 +332,7 @@ const T = {
     browse:"Étlap megtekintése", total:"Összesen", toCheckout:"Tovább az adatokhoz",
     subtotal:"Részösszeg", vat:"Az ár az áfát tartalmazza",
     fee:"Kiszállítási díj", minOrder:"Minimum rendelés", areaLbl:"Kiszállítási terület",
-    termsOnConfirm:"A kiszállítás díját és a minimum rendelést a rendelés visszaigazolásakor egyeztetjük.",
+    termsOnConfirm:"A minimum rendelést a visszaigazoláskor egyeztetjük.",
     noFee:"Nincs kiszállítási díj.", hoursLbl:"Kiszállítási idő", deliveryFee:"Kiszállítás",
     belowMinA:"A minimum rendelés", belowMinB:"alatt nem tudunk kiszállítani. Válassz elvitelt, vagy rendelj még.",
     belowMinSend:"A rendelés nem éri el a minimumot.",
@@ -361,7 +359,7 @@ const T = {
     browse:"Browse the menu", total:"Total", toCheckout:"Continue to details",
     subtotal:"Subtotal", vat:"Price includes VAT",
     fee:"Delivery fee", minOrder:"Minimum order", areaLbl:"Delivery area",
-    termsOnConfirm:"The delivery fee and minimum order are agreed when we confirm your order.",
+    termsOnConfirm:"The minimum order is agreed when we confirm your order.",
     noFee:"No delivery fee.", hoursLbl:"Delivery hours", deliveryFee:"Delivery fee",
     belowMinA:"The minimum order is", belowMinB:"— below that we cannot deliver. Choose pickup or add more.",
     belowMinSend:"The order is below the minimum.",
@@ -499,7 +497,7 @@ function renderCart() {
 }
 
 /* ---------- render: checkout ---------- */
-function deliveryFee() { return (DELIVERY.showTerms && mode === "delivery") ? DELIVERY.fee : 0; }
+function deliveryFee() { return mode === "delivery" ? DELIVERY.fee : 0; }
 function orderTotal() { return cartTotal() + deliveryFee(); }
 function belowMin() { return DELIVERY.showTerms && mode === "delivery" && cartTotal() < DELIVERY.min; }
 
@@ -516,13 +514,13 @@ function renderCheckout() {
       ? `<div class="drow"><span>${t("fee")}</span><span>${fmt(DELIVERY.fee)}</span></div>` +
         `<div class="drow"><span>${t("minOrder")}</span><span>${fmt(DELIVERY.min)}</span></div>` +
         `<div class="drow"><span>${t("areaLbl")}</span><span>${esc(area)}</span></div>`
-      : `<div class="dterm">${t("termsOnConfirm")}</div>`;
+      : `<div class="drow"><span>${t("fee")}</span><span>${fmt(DELIVERY.fee)}</span></div>` +
+        `<div class="dterm">${t("termsOnConfirm")}</div>`;
     dinfo.innerHTML = terms +
       `<div class="dhours">${t("hoursLbl")}: ${esc(hours)}</div>` +
       (belowMin() ? `<div class="dwarn">${t("belowMinA")} ${fmt(DELIVERY.min)} ${t("belowMinB")}</div>` : "");
   } else {
-    dinfo.innerHTML = `<div class="drow"><span>${t("pickup")}</span><span>${t("pickupAddrShort")}</span></div>` +
-      `<div class="dhours">${t("noFee")}</div>`;
+    dinfo.innerHTML = `<div class="drow"><span>${t("pickup")}</span><span>${t("pickupAddrShort")}</span></div>`;
   }
 
   document.getElementById("coSum").innerHTML = `<h2>${t("summary")}</h2>` +
