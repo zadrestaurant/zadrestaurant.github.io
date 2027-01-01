@@ -225,6 +225,8 @@ h1{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;col
       <div class="kicker">Pécs · Király utca 17.</div>
       <h1 id="h-menu">Rendelés</h1>
       <p class="lead" id="lead-menu"></p>
+            <p class="lead" id="full-menu-note" data-hu="2027. január 1-jétől a teljes menü elérhető." data-en="The full menu is available from 1 January 2027.">2027. január 1-jétől a teljes menü elérhető.</p>
+      
     </div>
     <div id="iosTip"></div>
     <div id="menuList"></div>
@@ -654,6 +656,7 @@ function applyLang() {
   document.getElementById("langBtn").textContent = lang === "hu" ? "EN" : "HU";
   document.getElementById("h-menu").textContent = t("order");
   document.getElementById("lead-menu").textContent = t("lead");
+    document.getElementById("full-menu-note").textContent = document.getElementById("full-menu-note").dataset[lang];
   document.getElementById("h-alg").textContent = t("allergens");
   document.getElementById("legal").textContent = t("legal");
   document.getElementById("h-cart").textContent = t("cart");
