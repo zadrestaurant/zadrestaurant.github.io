@@ -507,6 +507,7 @@ const priceHtml = it => it.p.map(x =>
 
 /* ================= ordering: config ================= */
 const PHONE = '36705988088';                 /* the restaurant's WhatsApp, unchanged */
+const DELIVERY_FEE = 500;
 const FOOD_SECS = ['grill-csirke','szenes-grill','burgerek','shawarma-gyros','hawashi','vegetarianus'];
 const LS_CART = 'zad_menu_cart_v1';
 const LS_DET = 'zad_menu_details_v1';
@@ -537,7 +538,8 @@ const UI = {
     orderHead: 'Szia! Rendelni szeretnék a ZAD Restaurant weboldaláról.',
     mName: 'Név', mPhone: 'Telefonszám', mMode: 'Átvétel módja', mAddr: 'Szállítási cím',
     mNote: 'Megjegyzés', mItems: 'Tételek', mTotal: 'Összesen',
-    mDelivery: 'Kiszállítás', mPickup: 'Elvitel a helyszínen', summary: 'Rendelés összegzése'
+    mDelivery: 'Kiszállítás', mPickup: 'Elvitel a helyszínen', subtotal: 'Részösszeg', fee: 'Kiszállítási díj',
+    summary: 'Rendelés összegzése'
   },
   en: {
     order: 'Order', cart: 'Cart', items: 'items', item: 'item', add: 'Add to cart', added: 'Added to cart.',
@@ -557,7 +559,8 @@ const UI = {
     orderHead: "Hi! I'd like to order from the ZAD Restaurant website.",
     mName: 'Name', mPhone: 'Phone', mMode: 'Order type', mAddr: 'Address',
     mNote: 'Note', mItems: 'Items', mTotal: 'Total',
-    mDelivery: 'Delivery', mPickup: 'Pickup at the restaurant', summary: 'Order summary'
+    mDelivery: 'Delivery', mPickup: 'Pickup at the restaurant', subtotal: 'Subtotal', fee: 'Delivery fee',
+    summary: 'Order summary'
   }
 };
 const T = k => (UI[lang()][k] != null ? UI[lang()][k] : k);
@@ -951,6 +954,7 @@ document.getElementById('shAdd').addEventListener('click', function () {
 /* ================= cart UI ================= */
 const cartSheet = document.getElementById('cartSheet'), cartBg = document.getElementById('cartBg');
 let mode = 'delivery';
+function deliveryFee() { return mode === 'delivery' ? DELIVERY_FEE : 0; }
 
 function toast(msg) {
   const t = document.getElementById('toast');
@@ -1015,7 +1019,7 @@ function renderSummary() {
       return '<div class="sline" style="padding-left:12px;color:var(--muted)"><span>+ ' + xn + q + '</span><span>' + amt + '</span></div>';
     }).join('');
     return '<div class="sline"><span>' + l.qty + ' × ' + esc(nm) + '</span><span>' + fmtFt(lineUnit(l) * l.qty) + '</span></div>' + ex;
-  }).join('') + '<div class="stotal"><span>' + esc(T('total')) + '</span><span>' + fmtFt(cartTotal()) + '</span></div>';
+  }).join('') + (deliveryFee() > 0 ? '<div class="sline"><span>' + esc(T('subtotal')) + '</span><span>' + fmtFt(cartTotal()) + '</span></div>' + '<div class="sline"><span>' + esc(T('fee')) + '</span><span>' + fmtFt(deliveryFee()) + '</span></div>' : '') + '<div class="stotal"><span>' + esc(T('total')) + '</span><span>' + fmtFt(cartTotal() + deliveryFee()) + '</span></div>';
 }
 
 function syncCart() {
@@ -1085,6 +1089,7 @@ document.addEventListener('click', function (e) {
     document.getElementById('f-addr').hidden = mode === 'pickup';
     document.getElementById('f-addr').classList.remove('bad');
     document.getElementById('i-addr').placeholder = mode === 'pickup' ? L('Átvétel: Király utca 17.', 'Collect at Király utca 17.') : T('addrPh');
+    renderSummary();
     return;
   }
 });
@@ -1166,7 +1171,11 @@ function buildMessage() {
     });
   });
   out.push('');
-  out.push(T('mTotal') + ': ' + fmtFt(cartTotal()));
+  if (deliveryFee() > 0) {
+    out.push(T('subtotal') + ': ' + fmtFt(cartTotal()));
+    out.push(T('fee') + ': ' + fmtFt(deliveryFee()));
+  }
+  out.push(T('mTotal') + ': ' + fmtFt(cartTotal() + deliveryFee()));
   return out.join('\n');
 }
 
