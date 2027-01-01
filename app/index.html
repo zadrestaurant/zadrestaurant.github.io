@@ -299,14 +299,14 @@ h1{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;col
    KISZÁLLÍTÁSI BEÁLLÍTÁSOK · DELIVERY SETTINGS
    Everything about delivery lives here and nowhere else.
 
-    showTerms remains false so the minimum and delivery-area settings keep their
-    prior visibility. The fixed delivery fee is handled separately and applies
-    only to delivery orders, never pickup.
+   The delivery area stays hidden as before. The confirmed minimum is shown and
+   enforced only for delivery, never pickup.
    ========================================================================== */
 const DELIVERY = {
-  showTerms: false,             // keep minimum and area settings as before
+  showTerms: false,             // keep delivery area hidden
+  showMinimum: true,            // show and enforce minimum for delivery
   fee: 500,                     // confirmed delivery fee in HUF
-  min: 3000,                    // minimum order in HUF     [PLACEHOLDER - not shown]
+  min: 3000,                    // confirmed minimum order in HUF
   areaHu: "Pécs belváros",      // delivery area, Hungarian [PLACEHOLDER - not shown]
   areaEn: "Pécs city centre",   // delivery area, English   [PLACEHOLDER - not shown]
   hoursHu: "hétfő–szerda 11:00–23:59 · csütörtök 11:00–01:00 · péntek–szombat 11:00–03:00 · vasárnap 11:00–24:00",
@@ -499,7 +499,7 @@ function renderCart() {
 /* ---------- render: checkout ---------- */
 function deliveryFee() { return mode === "delivery" ? DELIVERY.fee : 0; }
 function orderTotal() { return cartTotal() + deliveryFee(); }
-function belowMin() { return DELIVERY.showTerms && mode === "delivery" && cartTotal() < DELIVERY.min; }
+function belowMin() { return DELIVERY.showMinimum && mode === "delivery" && cartTotal() < DELIVERY.min; }
 
 function renderCheckout() {
   const lines = cartLines();
@@ -510,12 +510,10 @@ function renderCheckout() {
 
   const dinfo = document.getElementById("dinfo");
   if (mode === "delivery") {
-    const terms = DELIVERY.showTerms
-      ? `<div class="drow"><span>${t("fee")}</span><span>${fmt(DELIVERY.fee)}</span></div>` +
-        `<div class="drow"><span>${t("minOrder")}</span><span>${fmt(DELIVERY.min)}</span></div>` +
-        `<div class="drow"><span>${t("areaLbl")}</span><span>${esc(area)}</span></div>`
-      : `<div class="drow"><span>${t("fee")}</span><span>${fmt(DELIVERY.fee)}</span></div>` +
-        `<div class="dterm">${t("termsOnConfirm")}</div>`;
+    const terms = `<div class="drow"><span>${t("fee")}</span><span>${fmt(DELIVERY.fee)}</span></div>` +
+      (DELIVERY.showMinimum ? `<div class="drow"><span>${t("minOrder")}</span><span>${fmt(DELIVERY.min)}</span></div>` : "") +
+      (DELIVERY.showTerms ? `<div class="drow"><span>${t("areaLbl")}</span><span>${esc(area)}</span></div>` : "") +
+      (!DELIVERY.showMinimum ? `<div class="dterm">${t("termsOnConfirm")}</div>` : "");
     dinfo.innerHTML = terms +
       `<div class="dhours">${t("hoursLbl")}: ${esc(hours)}</div>` +
       (belowMin() ? `<div class="dwarn">${t("belowMinA")} ${fmt(DELIVERY.min)} ${t("belowMinB")}</div>` : "");
